@@ -2,7 +2,7 @@
 This script generates one validation script per LeetCode problem, used by run_validation.sh
 
 input:  data/LeetCode_Sample_Data.csv
-output: .validation_code/<problem_name>.py (one per row; shared logic lives in .validation_code/_harness.py)
+output: validation_code/<problem_name>.py (one per row; shared logic lives in validation_code/harness.py)
 """
 
 import ast
@@ -10,7 +10,7 @@ import csv
 import os
 
 CSV_PATH = "data/LeetCode_Sample_Data.csv"
-OUTPUT_DIR = ".validation_code"
+OUTPUT_DIR = "validation_code"
 
 SCRIPT_TEMPLATE = '''"""
 Validation for LeetCode problem: {task_id} (question {question_id}, {difficulty})
@@ -19,7 +19,7 @@ Usage:
     python3 {task_id}.py OUTPUT_TEXT_FILE [--runs N] [--timeout SECONDS]
 """
 
-from _harness import run_validation
+from harness import run_validation
 
 ENTRY_POINT = {entry_point!r}
 

@@ -2,7 +2,7 @@
 # =============================================================================
 # run_validation.sh
 # Runs every model answer in one response_data/LeetCode90_<model>_<effort>.json
-# against its .validation_code/<problem_name>.py script, on one reserved CPU core
+# against its validation_code/<problem_name>.py script, on one reserved CPU core
 # with a 1 GB memory limit and no network, then writes the results back into
 # that JSON file as a "validation" block on each record.
 # =============================================================================
@@ -51,7 +51,7 @@
 #   ISOLATE=0 ./run_validation.sh ...    # no core/memory/network limits: quick checks only, not for measurements
 #
 #   Run one problem by hand (answer.txt holds a model's output text):
-#     python3 .validation_code/<problem_name>.py answer.txt --runs 5
+#     python3 validation_code/<problem_name>.py answer.txt --runs 5
 #
 # SETTINGS (environment variables, defaults shown)
 # -----------------------------------------------------------------------------
@@ -73,7 +73,7 @@ MEMORY_LIMIT=${MEMORY_LIMIT:-1G}
 PYTHON=${PYTHON:-python3}
 ISOLATE=${ISOLATE:-1}
 
-VALIDATION_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.validation_code"
+VALIDATION_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/validation_code"
 WORK_DIR=$(mktemp -d)
 trap 'rm -rf "$WORK_DIR"' EXIT
 

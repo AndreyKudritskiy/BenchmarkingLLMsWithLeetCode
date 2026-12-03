@@ -1,0 +1,105 @@
+"""
+Validation for LeetCode problem: find-the-lexicographically-largest-string-from-the-box-ii (question 3406, Hard)
+
+Usage:
+    python3 find-the-lexicographically-largest-string-from-the-box-ii.py OUTPUT_TEXT_FILE [--runs N] [--timeout SECONDS]
+"""
+
+from harness import run_validation
+
+ENTRY_POINT = 'Solution().answerString'
+
+# imports and helpers the solution runs with (from the CSV "prompt" column)
+HEADER = "import random\nimport functools\nimport collections\nimport string\nimport math\nimport datetime\n\nfrom typing import *\nfrom functools import *\nfrom collections import *\nfrom itertools import *\nfrom heapq import *\nfrom bisect import *\nfrom string import *\nfrom operator import *\nfrom math import *\n\ninf = float('inf')\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef list_node(values: list):\n    if not values:\n        return None\n    head = ListNode(values[0])\n    p = head\n    for val in values[1:]:\n        node = ListNode(val)\n        p.next = node\n        p = node\n    return head\n\ndef is_same_list(p1, p2):\n    if p1 is None and p2 is None:\n        return True\n    if not p1 or not p2:\n        return False\n    return p1.val == p2.val and is_same_list(p1.next, p2.next)\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef tree_node(values: list):\n    if not values:\n        return None\n    root = TreeNode(values[0])\n    i = 1\n    queue = deque()\n    queue.append(root)\n    while queue:\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef is_same_tree(p, q):\n    if not p and not q:\n        return True\n    elif not p or not q:\n        return False\n    elif p.val != q.val:\n        return False\n    else:\n        return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)\n"
+
+# 85 test cases, one assert each (from the CSV "test" column)
+TESTS = [
+    "assert candidate(word='aabbcc', numFriends=2) == 'cc'",
+    "assert candidate(word='aabbccddeeff', numFriends=3) == 'ff'",
+    "assert candidate(word='zzzzzzzzz', numFriends=5) == 'zzzzz'",
+    "assert candidate(word='zyxwvutsrqponmlkjihgfedcba', numFriends=5) == 'zyxwvutsrqponmlkjihgfe'",
+    "assert candidate(word='abcdefg', numFriends=3) == 'g'",
+    "assert candidate(word='aabbccddeeff', numFriends=6) == 'ff'",
+    "assert candidate(word='gggg', numFriends=4) == 'g'",
+    "assert candidate(word='zyxwvutsrqponmlkjihgfedcba', numFriends=26) == 'z'",
+    "assert candidate(word='aabbccddeeffgghhiijj', numFriends=5) == 'jj'",
+    "assert candidate(word='abcdef', numFriends=3) == 'f'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', numFriends=10) == 'zz'",
+    "assert candidate(word='abcde', numFriends=3) == 'e'",
+    "assert candidate(word='zxywvutsrqponmlkjihgfedcba', numFriends=5) == 'zxywvutsrqponmlkjihgfe'",
+    "assert candidate(word='dbca', numFriends=2) == 'dbc'",
+    "assert candidate(word='mississippi', numFriends=4) == 'ssissipp'",
+    "assert candidate(word='zzzzyyyxxxwwvvuuttssrrqqppoonnmmllkkjjiihhggffeeddccbbaaaa', numFriends=15) == 'zzzzyyyxxxwwvvuuttssrrqqppoonnmmllkkjjiihhgg'",
+    "assert candidate(word='abcdefghijabcdefghijabcdefghijabcdefghij', numFriends=20) == 'jabcdefghijabcdefghij'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzzzzzzzzzzzzzzzzzzzz', numFriends=18) == 'zzzzzzzzzzzzzzzzzzzz'",
+    "assert candidate(word='abcdefghijklmnopqrstuvwxyzzxywvutsrqponmlkjihgfedcba', numFriends=20) == 'zzxywvutsrqponmlkjihgfedcba'",
+    "assert candidate(word='abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd', numFriends=30) == 'dabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdab'",
+    "assert candidate(word='abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd', numFriends=8) == 'dabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd'",
+    "assert candidate(word='zzzzzyyyyyxxxxxwwwwwvvvvvuuuuuttttssssrrrrqqqqppppooooonnnnmmmm', numFriends=20) == 'zzzzzyyyyyxxxxxwwwwwvvvvvuuuuuttttssssrrrrqq'",
+    "assert candidate(word='abcdabcdabcdabcdabcdabcdabcdabcd', numFriends=8) == 'dabcdabcdabcdabcdabcdabcd'",
+    "assert candidate(word='zyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyx', numFriends=7) == 'zyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyx'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzzzzzzzzzzzzzzzzzzzzzzzzzz', numFriends=25) == 'zzzzzzzzzzzzzzzzzzzzzzzzzz'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', numFriends=20) == 'zz'",
+    "assert candidate(word='aaaaaabbbbbbbbbbccccccccccccdddddddddddddddddd', numFriends=25) == 'dddddddddddddddddd'",
+    "assert candidate(word='ascendingorder', numFriends=3) == 'scendingorde'",
+    "assert candidate(word='xyzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxz', numFriends=30) == 'zyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxzyxz'",
+    "assert candidate(word='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', numFriends=10) == 'zzzzzzzzzzzzzzzzzzzzzzzzz'",
+    "assert candidate(word='leetcode', numFriends=2) == 'tcode'",
+    "assert candidate(word='abcdefgabcdefgabcdefgabcdefgabcdefgabcdefgabcdefgabcdefg', numFriends=20) == 'gabcdefgabcdefgabcdefgabcdefgabcdefga'",
+    "assert candidate(word='a', numFriends=1) == 'a'",
+    "assert candidate(word='thisisaverylongwordwithmanycharactersandmultiplesplitcases', numFriends=12) == 'ylongwordwithmanycharactersandmultiplesplitcase'",
+    "assert candidate(word='qwertyuiopasdfghjklzxcvbnm', numFriends=10) == 'zxcvbnm'",
+    "assert candidate(word='leetcodeleetcodeleetcode', numFriends=4) == 'tcodeleetcodeleetcode'",
+    "assert candidate(word='pythonprogramming', numFriends=5) == 'ythonprogramm'",
+    "assert candidate(word='lexicographical', numFriends=5) == 'xicographic'",
+    "assert candidate(word='descendingorder', numFriends=3) == 'scendingorder'",
+    "assert candidate(word='abcdefghijabcdefghijabcdefghijabcdefghijabcdefghij', numFriends=20) == 'jabcdefghijabcdefghijabcdefghij'",
+    "assert candidate(word='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', numFriends=100) == ''",
+    "assert candidate(word='leetcodeisfun', numFriends=5) == 'un'",
+    "assert candidate(word='abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd', numFriends=12) == 'dabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd'",
+    "assert candidate(word='qwertyuiopasdfghjklzxcvbnm', numFriends=15) == 'zxcvbnm'",
+    "assert candidate(word='abcdefghijabcdefghij', numFriends=5) == 'jabcdefghij'",
+    "assert candidate(word='abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz', numFriends=13) == 'zabcdefghijklmnopqrstuvwxyz'",
+    "assert candidate(word='ababababababababababababab', numFriends=7) == 'babababababababababa'",
+    "assert candidate(word='aaaaaaaaaabbbbbbbbccccccccddddddddeeeeeeefffffff', numFriends=6) == 'fffffff'",
+    "assert candidate(word='mmmmmnnnnnooooo', numFriends=5) == 'ooooo'",
+    "assert candidate(word='abacabadabacaba', numFriends=4) == 'dabacaba'",
+    "assert candidate(word='qwertyuiopasdfghjklzxcvbnm', numFriends=6) == 'zxcvbnm'",
+    "assert candidate(word='samestartswithsamestart', numFriends=5) == 'withsamestart'",
+    "assert candidate(word='amazingrace', numFriends=5) == 'zingrac'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', numFriends=26) == 'zz'",
+    "assert candidate(word='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', numFriends=20) == 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'",
+    "assert candidate(word='aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxxyyyyzzzz', numFriends=30) == 'zzzz'",
+    "assert candidate(word='banana', numFriends=3) == 'nana'",
+    "assert candidate(word='racecar', numFriends=3) == 'racec'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', numFriends=1) == 'aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz'",
+    "assert candidate(word='abacabadabacabadabacabad', numFriends=10) == 'dabacabadabacab'",
+    "assert candidate(word='aabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwwxxxxyyyyzzzz', numFriends=30) == 'zzzz'",
+    "assert candidate(word='zzzyyxxwwvvuuttssrrqqppoonnmmllkkjjiihhggeeddbbaa', numFriends=15) == 'zzzyyxxwwvvuuttssrrqqppoonnmmllkkjj'",
+    "assert candidate(word='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', numFriends=100) == ''",
+    "assert candidate(word='abababababababababababab', numFriends=7) == 'bababababababababa'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', numFriends=15) == 'zz'",
+    "assert candidate(word='uniquecharactersonly', numFriends=6) == 'y'",
+    "assert candidate(word='ababababababababababababab', numFriends=12) == 'bababababababab'",
+    "assert candidate(word='abcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcde', numFriends=10) == 'eabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcde'",
+    "assert candidate(word='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', numFriends=25) == 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'",
+    "assert candidate(word='aaaaabbbbbccccdddddeeeeefffffggggghhhhiiiii', numFriends=10) == 'iiiii'",
+    "assert candidate(word='repeatedrepeatedrepeated', numFriends=8) == 'tedrepeatedrepeat'",
+    "assert candidate(word='aaaaaaaaabbbbbbbbcccccccc', numFriends=9) == 'cccccccc'",
+    "assert candidate(word='abcdefghijklmnopqrstuvwxyz', numFriends=26) == 'z'",
+    "assert candidate(word='leetcodelove', numFriends=3) == 've'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', numFriends=25) == 'zz'",
+    "assert candidate(word='zzzyyyxxxwwvvvuttsrqponmlkjihgfedcba', numFriends=10) == 'zzzyyyxxxwwvvvuttsrqponmlkj'",
+    "assert candidate(word='qwertyuiopasdfghjklzxcvbnm', numFriends=13) == 'zxcvbnm'",
+    "assert candidate(word='zyxwvutsrqponmlkjihgfedcba', numFriends=13) == 'zyxwvutsrqponm'",
+    "assert candidate(word='lemonade', numFriends=2) == 'onade'",
+    "assert candidate(word='abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc', numFriends=26) == 'cabcabcabcabcabcabcabca'",
+    "assert candidate(word='ppppqqqqrrrrssssttttuuuuvvvvwwwwwxxxxxyyyyyzzzzz', numFriends=25) == 'zzzzz'",
+    "assert candidate(word='abacabadabacaba', numFriends=5) == 'dabacaba'",
+    "assert candidate(word='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzzzzzzzzzz', numFriends=15) == 'zzzzzzzzzz'",
+    "assert candidate(word='abcdefghijklmnopqrstuvwxyzyxwvutsrqponmlkjihgfedcba', numFriends=20) == 'zyxwvutsrqponmlkjihgfedcba'",
+    "assert candidate(word='axbyczdxeyfzgyhzixjykzl', numFriends=5) == 'zl'",
+]
+
+if __name__ == "__main__":
+    run_validation(HEADER, ENTRY_POINT, TESTS)
