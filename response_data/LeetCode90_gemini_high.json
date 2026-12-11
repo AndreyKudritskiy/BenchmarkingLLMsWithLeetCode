@@ -9,410 +9,410 @@
   "responses": [
     {
       "task_id": "minimum-cost-to-reach-every-position",
-      "timestamp": "2026-12-02T20:56:17",
+      "timestamp": "2026-12-11T06:20:46",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def minCosts(self, cost: List[int]) -> List[int]:\n        ans = []\n        curr_min = cost[0]\n        for c in cost:\n            if c < curr_min:\n                curr_min = c\n            ans.append(curr_min)\n        return ans\n```",
       "stop_reason": "complete",
       "input_tokens": 560,
       "output_tokens": 80,
-      "reasoning_tokens": 817,
+      "reasoning_tokens": 917,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 9.607,
+      "elapsed_seconds": 8.874,
       "error": null
     },
     {
       "task_id": "maximum-containers-on-a-ship",
-      "timestamp": "2026-12-02T20:56:27",
+      "timestamp": "2026-12-11T06:20:56",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def maxContainers(self, n: int, w: int, maxWeight: int) -> int:\n        return min(n * n, maxWeight // w)\n```",
       "stop_reason": "complete",
       "input_tokens": 356,
       "output_tokens": 47,
-      "reasoning_tokens": 320,
+      "reasoning_tokens": 275,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 4.419,
+      "elapsed_seconds": 3.748,
       "error": null
     },
     {
       "task_id": "reverse-degree-of-a-string",
-      "timestamp": "2026-12-02T20:56:32",
+      "timestamp": "2026-12-11T06:20:59",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def reverseDegree(self, s: str) -> int:\n        return sum((123 - ord(c)) * i for i, c in enumerate(s, 1))\n```",
       "stop_reason": "complete",
       "input_tokens": 414,
-      "output_tokens": 51,
-      "reasoning_tokens": 494,
+      "output_tokens": 50,
+      "reasoning_tokens": 623,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 6.556,
+      "elapsed_seconds": 4.775,
       "error": null
     },
     {
       "task_id": "maximum-unique-subarray-sum-after-deletion",
-      "timestamp": "2026-12-02T20:56:39",
+      "timestamp": "2026-12-11T06:21:04",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def maxSum(self, nums: List[int]) -> int:\n        positives = {x for x in nums if x > 0}\n        if positives:\n            return sum(positives)\n        return max(nums)\n```",
+      "output_text": "```python\nclass Solution:\n    def maxSum(self, nums: List[int]) -> int:\n        unique_pos = {x for x in nums if x > 0}\n        if unique_pos:\n            return sum(unique_pos)\n        return max(nums)\n```",
       "stop_reason": "complete",
       "input_tokens": 412,
-      "output_tokens": 61,
-      "reasoning_tokens": 1171,
+      "output_tokens": 67,
+      "reasoning_tokens": 772,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 13.773,
+      "elapsed_seconds": 8.27,
       "error": null
     },
     {
       "task_id": "phone-number-prefix",
-      "timestamp": "2026-12-02T20:56:53",
+      "timestamp": "2026-12-11T06:21:13",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def phonePrefix(self, numbers: List[str]) -> bool:\n        numbers.sort()\n        for i in range(len(numbers) - 1):\n            if numbers[i + 1].startswith(numbers[i]):\n                return False\n        return True\n```",
       "stop_reason": "complete",
       "input_tokens": 280,
       "output_tokens": 71,
-      "reasoning_tokens": 413,
+      "reasoning_tokens": 557,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 6.013,
+      "elapsed_seconds": 5.504,
       "error": null
     },
     {
       "task_id": "fruits-into-baskets-ii",
-      "timestamp": "2026-12-02T20:56:59",
+      "timestamp": "2026-12-11T06:21:18",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def numOfUnplacedFruits(self, fruits: List[int], baskets: List[int]) -> int:\n        unplaced = 0\n        used = [False] * len(baskets)\n        for fruit in fruits:\n            for j, cap in enumerate(baskets):\n                if not used[j] and cap >= fruit:\n                    used[j] = True\n                    break\n            else:\n                unplaced += 1\n        return unplaced\n```",
+      "output_text": "```python\nclass Solution:\n    def numOfUnplacedFruits(self, fruits: List[int], baskets: List[int]) -> int:\n        n = len(baskets)\n        used = [False] * n\n        unplaced = 0\n        for fruit in fruits:\n            for j in range(n):\n                if not used[j] and baskets[j] >= fruit:\n                    used[j] = True\n                    break\n            else:\n                unplaced += 1\n        return unplaced\n```",
       "stop_reason": "complete",
       "input_tokens": 519,
-      "output_tokens": 114,
-      "reasoning_tokens": 861,
+      "output_tokens": 119,
+      "reasoning_tokens": 855,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 9.218,
+      "elapsed_seconds": 7.614,
       "error": null
     },
     {
       "task_id": "unique-3-digit-even-numbers",
-      "timestamp": "2026-12-02T20:57:08",
+      "timestamp": "2026-12-11T06:21:26",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nfrom itertools import permutations\n\nclass Solution:\n    def totalNumbers(self, digits: List[int]) -> int:\n        return len({\n            a * 100 + b * 10 + c\n            for a, b, c in permutations(digits, 3)\n            if a != 0 and c % 2 == 0\n        })\n```",
+      "output_text": "```python\nclass Solution:\n    def totalNumbers(self, digits: List[int]) -> int:\n        cnt = [0] * 10\n        for d in digits:\n            cnt[d] += 1\n\n        ans = 0\n        for a in range(1, 10):\n            if cnt[a] == 0:\n                continue\n            cnt[a] -= 1\n            for b in range(10):\n                if cnt[b] == 0:\n                    continue\n                cnt[b] -= 1\n                for c in range(0, 10, 2):\n                    if cnt[c] > 0:\n                        ans += 1\n                cnt[b] += 1\n            cnt[a] += 1\n\n        return ans\n```",
       "stop_reason": "complete",
       "input_tokens": 447,
-      "output_tokens": 86,
-      "reasoning_tokens": 1136,
+      "output_tokens": 183,
+      "reasoning_tokens": 1261,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 10.676,
+      "elapsed_seconds": 10.214,
       "error": null
     },
     {
       "task_id": "find-the-largest-almost-missing-integer",
-      "timestamp": "2026-12-02T20:57:19",
+      "timestamp": "2026-12-11T06:21:36",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def largestInteger(self, nums: List[int], k: int) -> int:\n        counts = {}\n        for i in range(len(nums) - k + 1):\n            for x in set(nums[i:i + k]):\n                counts[x] = counts.get(x, 0) + 1\n        return max((x for x, c in counts.items() if c == 1), default=-1)\n```",
+      "output_text": "```python\nfrom collections import Counter\nfrom typing import List\n\n\nclass Solution:\n    def largestInteger(self, nums: List[int], k: int) -> int:\n        counts = Counter()\n        for i in range(len(nums) - k + 1):\n            for x in set(nums[i : i + k]):\n                counts[x] += 1\n\n        return max((x for x, cnt in counts.items() if cnt == 1), default=-1)\n```",
       "stop_reason": "complete",
       "input_tokens": 705,
-      "output_tokens": 111,
-      "reasoning_tokens": 1130,
+      "output_tokens": 112,
+      "reasoning_tokens": 822,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 11.137,
+      "elapsed_seconds": 7.238,
       "error": null
     },
     {
       "task_id": "check-if-digits-are-equal-in-string-after-operations-i",
-      "timestamp": "2026-12-02T20:57:31",
+      "timestamp": "2026-12-11T06:21:43",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def hasSameDigits(self, s: str) -> bool:\n        digits = [int(c) for c in s]\n        while len(digits) > 2:\n            digits = [(digits[i] + digits[i + 1]) % 10 for i in range(len(digits) - 1)]\n        return digits[0] == digits[1]\n```",
       "stop_reason": "complete",
       "input_tokens": 532,
       "output_tokens": 96,
-      "reasoning_tokens": 443,
+      "reasoning_tokens": 434,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 5.965,
+      "elapsed_seconds": 5.47,
       "error": null
     },
     {
       "task_id": "transform-array-by-parity",
-      "timestamp": "2026-12-02T20:57:37",
+      "timestamp": "2026-12-11T06:21:49",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def transformArray(self, nums: List[int]) -> List[int]:\n        odd_count = sum(x & 1 for x in nums)\n        return [0] * (len(nums) - odd_count) + [1] * odd_count\n```",
+      "output_text": "```python\nclass Solution:\n    def transformArray(self, nums: List[int]) -> List[int]:\n        odd_count = sum(x & 1 for x in nums)\n        even_count = len(nums) - odd_count\n        return [0] * even_count + [1] * odd_count\n```",
       "stop_reason": "complete",
       "input_tokens": 411,
-      "output_tokens": 70,
-      "reasoning_tokens": 449,
+      "output_tokens": 77,
+      "reasoning_tokens": 417,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 6.357,
+      "elapsed_seconds": 5.159,
       "error": null
     },
     {
       "task_id": "find-special-substring-of-length-k",
-      "timestamp": "2026-12-02T20:57:43",
+      "timestamp": "2026-12-11T06:21:54",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def hasSpecialSubstring(self, s: str, k: int) -> bool:\n        count = 1\n        for i in range(1, len(s)):\n            if s[i] == s[i - 1]:\n                count += 1\n            else:\n                if count == k:\n                    return True\n                count = 1\n        return count == k\n```",
       "stop_reason": "complete",
       "input_tokens": 373,
       "output_tokens": 96,
-      "reasoning_tokens": 724,
+      "reasoning_tokens": 871,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 8.413,
+      "elapsed_seconds": 7.003,
       "error": null
     },
     {
       "task_id": "maximum-students-on-a-single-bench",
-      "timestamp": "2026-12-02T20:57:52",
+      "timestamp": "2026-12-11T06:22:01",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def maxStudentsOnBench(self, students: List[List[int]]) -> int:\n        benches = {}\n        for student_id, bench_id in students:\n            benches.setdefault(bench_id, set()).add(student_id)\n        return max((len(s) for s in benches.values()), default=0)\n```",
       "stop_reason": "complete",
       "input_tokens": 503,
       "output_tokens": 88,
-      "reasoning_tokens": 439,
+      "reasoning_tokens": 364,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 5.771,
+      "elapsed_seconds": 3.866,
       "error": null
     },
     {
       "task_id": "sum-of-good-numbers",
-      "timestamp": "2026-12-02T20:57:58",
+      "timestamp": "2026-12-11T06:22:05",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def sumOfGoodNumbers(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        total = 0\n        for i, num in enumerate(nums):\n            if (i - k < 0 or num > nums[i - k]) and (i + k >= n or num > nums[i + k]):\n                total += num\n        return total\n```",
+      "output_text": "```python\nclass Solution:\n    def sumOfGoodNumbers(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        total = 0\n        for i, x in enumerate(nums):\n            if (i - k < 0 or x > nums[i - k]) and (i + k >= n or x > nums[i + k]):\n                total += x\n        return total\n```",
       "stop_reason": "complete",
       "input_tokens": 357,
       "output_tokens": 101,
-      "reasoning_tokens": 742,
+      "reasoning_tokens": 824,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 9.221,
+      "elapsed_seconds": 7.72,
       "error": null
     },
     {
       "task_id": "maximum-difference-between-even-and-odd-frequency-i",
-      "timestamp": "2026-12-02T20:58:08",
+      "timestamp": "2026-12-11T06:22:13",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nfrom collections import Counter\n\n\nclass Solution:\n    def maxDifference(self, s: str) -> int:\n        counts = Counter(s).values()\n        max_odd = max(c for c in counts if c % 2 == 1)\n        min_even = min(c for c in counts if c % 2 == 0)\n        return max_odd - min_even\n```",
+      "output_text": "```python\nfrom collections import Counter\n\n\nclass Solution:\n    def maxDifference(self, s: str) -> int:\n        counts = Counter(s)\n        max_odd = max(v for v in counts.values() if v % 2 == 1)\n        min_even = min(v for v in counts.values() if v % 2 == 0)\n        return max_odd - min_even\n```",
       "stop_reason": "complete",
       "input_tokens": 355,
-      "output_tokens": 93,
-      "reasoning_tokens": 596,
+      "output_tokens": 97,
+      "reasoning_tokens": 641,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 6.859,
+      "elapsed_seconds": 6.417,
       "error": null
     },
     {
       "task_id": "count-partitions-with-even-sum-difference",
-      "timestamp": "2026-12-02T20:58:15",
+      "timestamp": "2026-12-11T06:22:19",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def countPartitions(self, nums: List[int]) -> int:\n        return len(nums) - 1 if sum(nums) % 2 == 0 else 0\n```",
       "stop_reason": "complete",
       "input_tokens": 489,
       "output_tokens": 50,
-      "reasoning_tokens": 353,
+      "reasoning_tokens": 424,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 5.506,
+      "elapsed_seconds": 3.968,
       "error": null
     },
     {
       "task_id": "find-valid-pair-of-adjacent-digits-in-string",
-      "timestamp": "2026-12-02T20:58:21",
+      "timestamp": "2026-12-11T06:22:23",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nfrom collections import Counter\n\nclass Solution:\n    def findValidPair(self, s: str) -> str:\n        counts = Counter(s)\n        for i in range(len(s) - 1):\n            a, b = s[i], s[i + 1]\n            if a != b and counts[a] == int(a) and counts[b] == int(b):\n                return a + b\n        return \"\"\n```",
+      "output_text": "```python\nfrom collections import Counter\n\n\nclass Solution:\n    def findValidPair(self, s: str) -> str:\n        counts = Counter(s)\n        for i in range(len(s) - 1):\n            a, b = s[i], s[i + 1]\n            if a != b and counts[a] == int(a) and counts[b] == int(b):\n                return a + b\n        return \"\"\n```",
       "stop_reason": "complete",
       "input_tokens": 375,
       "output_tokens": 106,
-      "reasoning_tokens": 532,
+      "reasoning_tokens": 748,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 6.43,
+      "elapsed_seconds": 7.348,
       "error": null
     },
     {
       "task_id": "sum-of-variable-length-subarrays",
-      "timestamp": "2026-12-02T20:58:27",
+      "timestamp": "2026-12-11T06:22:31",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def subarraySum(self, nums: List[int]) -> int:\n        prefix = [0]\n        total = 0\n        for i, num in enumerate(nums):\n            prefix.append(prefix[-1] + num)\n            start = max(0, i - num)\n            total += prefix[i + 1] - prefix[start]\n        return total\n```",
+      "output_text": "```python\nclass Solution:\n    def subarraySum(self, nums: List[int]) -> int:\n        n = len(nums)\n        pref = [0] * (n + 1)\n        total = 0\n        for i, num in enumerate(nums):\n            pref[i + 1] = pref[i] + num\n            start = max(0, i - num)\n            total += pref[i + 1] - pref[start]\n        return total\n```",
       "stop_reason": "complete",
       "input_tokens": 444,
-      "output_tokens": 95,
-      "reasoning_tokens": 702,
+      "output_tokens": 113,
+      "reasoning_tokens": 664,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 8.183,
+      "elapsed_seconds": 6.717,
       "error": null
     },
     {
       "task_id": "zigzag-grid-traversal-with-skip",
-      "timestamp": "2026-12-02T20:58:36",
+      "timestamp": "2026-12-11T06:22:37",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def zigzagTraversal(self, grid: List[List[int]]) -> List[int]:\n        res = []\n        take = True\n        for i, row in enumerate(grid):\n            for val in (reversed(row) if i % 2 else row):\n                if take:\n                    res.append(val)\n                take = not take\n        return res\n```",
+      "output_text": "```python\nclass Solution:\n    def zigzagTraversal(self, grid: List[List[int]]) -> List[int]:\n        result = []\n        take = True\n        for i, row in enumerate(grid):\n            cells = row if i % 2 == 0 else reversed(row)\n            for val in cells:\n                if take:\n                    result.append(val)\n                take = not take\n        return result\n```",
       "stop_reason": "complete",
       "input_tokens": 413,
-      "output_tokens": 92,
-      "reasoning_tokens": 1120,
+      "output_tokens": 98,
+      "reasoning_tokens": 690,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 11.326,
+      "elapsed_seconds": 5.706,
       "error": null
     },
     {
       "task_id": "maximum-difference-between-adjacent-elements-in-a-circular-array",
-      "timestamp": "2026-12-02T20:58:47",
+      "timestamp": "2026-12-11T06:22:43",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def maxAdjacentDistance(self, nums: List[int]) -> int:\n        return max(abs(nums[i] - nums[i - 1]) for i in range(len(nums)))\n```",
       "stop_reason": "complete",
       "input_tokens": 282,
-      "output_tokens": 55,
-      "reasoning_tokens": 448,
+      "output_tokens": 54,
+      "reasoning_tokens": 517,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 5.883,
+      "elapsed_seconds": 4.678,
       "error": null
     },
     {
       "task_id": "maximum-subarray-with-equal-products",
-      "timestamp": "2026-12-02T20:58:53",
+      "timestamp": "2026-12-11T06:22:48",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nfrom math import gcd\nfrom typing import List\n\n\nclass Solution:\n    def maxLength(self, nums: List[int]) -> int:\n        n = len(nums)\n        ans = 0\n        for i in range(n):\n            p = 1\n            g = 0\n            l = 1\n            for j in range(i, n):\n                x = nums[j]\n                p *= x\n                g = gcd(g, x)\n                l = l * x // gcd(l, x)\n                if p == g * l:\n                    ans = max(ans, j - i + 1)\n                elif p > 25200:\n                    break\n        return ans\n```",
+      "output_text": "```python\nfrom math import gcd\nfrom typing import List\n\n\nclass Solution:\n    def maxLength(self, nums: List[int]) -> int:\n        n = len(nums)\n        ans = 2\n        for i in range(n):\n            p = 1\n            g = 0\n            l = 1\n            for j in range(i, n):\n                x = nums[j]\n                p *= x\n                if p > 25200:\n                    break\n                g = gcd(g, x)\n                l = l * x // gcd(l, x)\n                if p == l * g and j - i + 1 > ans:\n                    ans = j - i + 1\n        return ans\n```",
       "stop_reason": "complete",
       "input_tokens": 423,
-      "output_tokens": 168,
-      "reasoning_tokens": 1828,
+      "output_tokens": 172,
+      "reasoning_tokens": 1083,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 19.241,
+      "elapsed_seconds": 10.111,
       "error": null
     },
     {
       "task_id": "minimum-operations-to-make-columns-strictly-increasing",
-      "timestamp": "2026-12-02T20:59:13",
+      "timestamp": "2026-12-11T06:22:58",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def minimumOperations(self, grid: List[List[int]]) -> int:\n        m = len(grid)\n        n = len(grid[0])\n        ops = 0\n        for j in range(n):\n            prev = grid[0][j]\n            for i in range(1, m):\n                if grid[i][j] <= prev:\n                    prev += 1\n                    ops += prev - grid[i][j]\n                else:\n                    prev = grid[i][j]\n        return ops\n```",
       "stop_reason": "complete",
       "input_tokens": 441,
       "output_tokens": 130,
-      "reasoning_tokens": 705,
+      "reasoning_tokens": 473,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 8.638,
+      "elapsed_seconds": 4.574,
       "error": null
     },
     {
       "task_id": "substring-matching-pattern",
-      "timestamp": "2026-12-02T20:59:22",
+      "timestamp": "2026-12-11T06:23:03",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def hasMatch(self, s: str, p: str) -> bool:\n        prefix, suffix = p.split('*')\n        idx = s.find(prefix)\n        if idx == -1:\n            return False\n        return suffix in s[idx + len(prefix):]\n```",
+      "output_text": "```python\nclass Solution:\n    def hasMatch(self, s: str, p: str) -> bool:\n        prefix, suffix = p.split('*')\n        idx = s.find(prefix)\n        if idx == -1:\n            return False\n        return s.find(suffix, idx + len(prefix)) != -1\n```",
       "stop_reason": "complete",
       "input_tokens": 330,
-      "output_tokens": 75,
-      "reasoning_tokens": 497,
+      "output_tokens": 79,
+      "reasoning_tokens": 768,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 9.278,
+      "elapsed_seconds": 6.324,
       "error": null
     },
     {
       "task_id": "minimum-number-of-operations-to-make-elements-in-array-distinct",
-      "timestamp": "2026-12-02T20:59:31",
+      "timestamp": "2026-12-11T06:23:09",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def minimumOperations(self, nums: List[int]) -> int:\n        seen = set()\n        for i in range(len(nums) - 1, -1, -1):\n            if nums[i] in seen:\n                return i // 3 + 1\n            seen.add(nums[i])\n        return 0\n```",
       "stop_reason": "complete",
       "input_tokens": 460,
       "output_tokens": 88,
-      "reasoning_tokens": 720,
+      "reasoning_tokens": 662,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 7.505,
+      "elapsed_seconds": 5.298,
       "error": null
     },
     {
       "task_id": "button-with-longest-push-time",
-      "timestamp": "2026-12-02T20:59:39",
+      "timestamp": "2026-12-11T06:23:14",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def buttonWithLongestTime(self, events: List[List[int]]) -> int:\n        ans, max_time = events[0][0], events[0][1]\n        for i in range(1, len(events)):\n            idx = events[i][0]\n            duration = events[i][1] - events[i - 1][1]\n            if duration > max_time or (duration == max_time and idx < ans):\n                max_time = duration\n                ans = idx\n        return ans\n```",
+      "output_text": "```python\nclass Solution:\n    def buttonWithLongestTime(self, events: List[List[int]]) -> int:\n        max_time = 0\n        ans = 0\n        prev_time = 0\n        \n        for idx, time in events:\n            diff = time - prev_time\n            if diff > max_time or (diff == max_time and idx < ans):\n                max_time = diff\n                ans = idx\n            prev_time = time\n            \n        return ans\n```",
       "stop_reason": "complete",
       "input_tokens": 507,
-      "output_tokens": 129,
-      "reasoning_tokens": 452,
+      "output_tokens": 117,
+      "reasoning_tokens": 951,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 12.794,
+      "elapsed_seconds": 8.883,
       "error": null
     },
     {
       "task_id": "count-subarrays-of-length-three-with-a-condition",
-      "timestamp": "2026-12-02T20:59:52",
+      "timestamp": "2026-12-11T06:23:23",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def countSubarrays(self, nums: List[int]) -> int:\n        return sum(2 * (nums[i] + nums[i + 2]) == nums[i + 1] for i in range(len(nums) - 2))\n```",
+      "output_text": "```python\nclass Solution:\n    def countSubarrays(self, nums: List[int]) -> int:\n        return sum(\n            2 * (nums[i] + nums[i + 2]) == nums[i + 1]\n            for i in range(len(nums) - 2)\n        )\n```",
       "stop_reason": "complete",
       "input_tokens": 287,
-      "output_tokens": 68,
-      "reasoning_tokens": 474,
+      "output_tokens": 75,
+      "reasoning_tokens": 700,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 4.967,
+      "elapsed_seconds": 7.301,
       "error": null
     },
     {
       "task_id": "transformed-array",
-      "timestamp": "2026-12-02T20:59:57",
+      "timestamp": "2026-12-11T06:23:31",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def constructTransformedArray(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        return [nums[(i + x) % n] for i, x in enumerate(nums)]\n```",
+      "output_text": "```python\nclass Solution:\n    def constructTransformedArray(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        return [nums[(i + num) % n] for i, num in enumerate(nums)]\n```",
       "stop_reason": "complete",
       "input_tokens": 668,
       "output_tokens": 59,
-      "reasoning_tokens": 492,
+      "reasoning_tokens": 680,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 4.761,
+      "elapsed_seconds": 5.811,
       "error": null
     },
     {
       "task_id": "smallest-number-with-all-set-bits",
-      "timestamp": "2026-12-02T21:00:02",
+      "timestamp": "2026-12-11T06:23:36",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def smallestNumber(self, n: int) -> int:\n        return (1 << n.bit_length()) - 1\n```",
       "stop_reason": "complete",
       "input_tokens": 250,
       "output_tokens": 39,
-      "reasoning_tokens": 381,
+      "reasoning_tokens": 477,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 5.112,
+      "elapsed_seconds": 4.782,
       "error": null
     },
     {
       "task_id": "minimum-operations-to-make-array-values-equal-to-k",
-      "timestamp": "2026-12-02T21:00:07",
+      "timestamp": "2026-12-11T06:23:41",
       "model_version": "gemini-4-neon",
       "output_text": "```python\nclass Solution:\n    def minOperations(self, nums: List[int], k: int) -> int:\n        if min(nums) < k:\n            return -1\n        return len({x for x in nums if x > k})\n```",
       "stop_reason": "complete",
       "input_tokens": 467,
-      "output_tokens": 60,
-      "reasoning_tokens": 687,
+      "output_tokens": 59,
+      "reasoning_tokens": 894,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 22.413,
+      "elapsed_seconds": 7.712,
       "error": null
     },
     {
       "task_id": "minimum-positive-sum-subarray",
-      "timestamp": "2026-12-02T21:00:30",
+      "timestamp": "2026-12-11T06:23:49",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def minimumSumSubarray(self, nums: List[int], l: int, r: int) -> int:\n        n = len(nums)\n        ans = float('inf')\n        for i in range(n):\n            curr = 0\n            for j in range(i, min(n, i + r)):\n                curr += nums[j]\n                if j - i + 1 >= l and curr > 0 and curr < ans:\n                    ans = curr\n        return ans if ans != float('inf') else -1\n```",
+      "output_text": "```python\nclass Solution:\n    def minimumSumSubarray(self, nums: List[int], l: int, r: int) -> int:\n        n = len(nums)\n        min_sum = float('inf')\n\n        for i in range(n):\n            cur_sum = 0\n            for j in range(i, min(n, i + r)):\n                cur_sum += nums[j]\n                if j - i + 1 >= l and cur_sum > 0:\n                    if cur_sum < min_sum:\n                        min_sum = cur_sum\n\n        return -1 if min_sum == float('inf') else min_sum\n```",
       "stop_reason": "complete",
       "input_tokens": 532,
-      "output_tokens": 132,
-      "reasoning_tokens": 856,
+      "output_tokens": 155,
+      "reasoning_tokens": 587,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 8.242,
+      "elapsed_seconds": 6.427,
       "error": null
     },
     {
       "task_id": "make-array-elements-equal-to-zero",
-      "timestamp": "2026-12-02T21:00:38",
+      "timestamp": "2026-12-11T06:23:55",
       "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def countValidSelections(self, nums: List[int]) -> int:\n        total = sum(nums)\n        left_sum = 0\n        ans = 0\n        for num in nums:\n            if num == 0:\n                right_sum = total - left_sum\n                if left_sum == right_sum:\n                    ans += 2\n                elif abs(left_sum - right_sum) == 1:\n                    ans += 1\n            else:\n                left_sum += num\n        return ans\n```",
+      "output_text": "```python\nclass Solution:\n    def countValidSelections(self, nums: List[int]) -> int:\n        total = sum(nums)\n        left = 0\n        ans = 0\n        for x in nums:\n            if x == 0:\n                right = total - left\n                if left == right:\n                    ans += 2\n                elif abs(left - right) == 1:\n                    ans += 1\n            else:\n                left += x\n        return ans\n```",
       "stop_reason": "complete",
       "input_tokens": 835,
-      "output_tokens": 130,
-      "reasoning_tokens": 1718,
+      "output_tokens": 114,
+      "reasoning_tokens": 2399,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 16.027,
+      "elapsed_seconds": 18.77,
       "error": null
     },
     {
       "task_id": "longest-palindrome-after-substring-concatenation-ii",
-      "timestamp": "2026-12-02T21:00:55",
+      "timestamp": "2026-12-11T06:24:14",
       "model_version": "gemini-4-neon",
-      "output_text": "",
-      "stop_reason": "max_tokens",
+      "output_text": "```python\nclass Solution:\n    def longestPalindrome(self, s: str, t: str) -> int:\n        def solve(a: str, b: str) -> int:\n            n = len(a)\n            pal = [0] * (n + 1)\n            for c in range(n):\n                l = r = c\n                while l >= 0 and r < n and a[l] == a[r]:\n                    length = r - l + 1\n                    if length > pal[l]:\n                        pal[l] = length\n                    l -= 1\n                    r += 1\n                l, r = c, c + 1\n                while l >= 0 and r < n and a[l] == a[r]:\n                    length = r - l + 1\n                    if length > pal[l]:\n                        pal[l] = length\n                    l -= 1\n                    r += 1\n\n            rev_b = b[::-1]\n            ans = pal[0]\n            l = 0\n            for r in range(1, n + 1):\n                while a[l:r] not in rev_b:\n                    l += 1\n                cand = 2 * (r - l) + pal[r]\n                if cand > ans:\n                    ans = cand\n            return ans\n\n        return max(solve(s, t), solve(t[::-1], s[::-1]))\n```",
+      "stop_reason": "complete",
       "input_tokens": 400,
-      "output_tokens": 0,
-      "reasoning_tokens": 10000,
+      "output_tokens": 327,
+      "reasoning_tokens": 8293,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 83.397,
+      "elapsed_seconds": 56.722,
       "error": null
     },
     {
       "task_id": "minimum-operations-to-make-elements-within-k-subarrays-equal",
-      "timestamp": "2026-12-02T21:02:18",
+      "timestamp": "2026-12-11T06:25:11",
       "model_version": "gemini-4-neon",
       "output_text": "",
       "stop_reason": "max_tokens",
@@ -420,321 +420,297 @@
       "output_tokens": 0,
       "reasoning_tokens": 10000,
       "cached_input_tokens": 0,
-      "elapsed_seconds": 81.393,
+      "elapsed_seconds": 64.776,
       "error": null
     },
     {
       "task_id": "minimum-operations-to-make-array-elements-zero",
-      "timestamp": "2026-12-02T21:03:40",
-      "model_version": "gemini-4-neon",
-      "output_text": "```python\nclass Solution:\n    def minOperations(self, queries: List[List[int]]) -> int:\n        pow4 = [1] * 17\n        pref = [0] * 17\n        for k in range(1, 17):\n            pow4[k] = pow4[k - 1] * 4\n            pref[k] = pref[k - 1] + k * (pow4[k] - pow4[k - 1])\n\n        ans = 0\n        for l, r in queries:\n            kr = (r.bit_length() + 1) >> 1\n            sr = pref[kr - 1] + kr * (r - pow4[kr - 1] + 1)\n\n            lm1 = l - 1\n            if lm1:\n                kl = (lm1.bit_length() + 1) >> 1\n                sl = pref[kl - 1] + kl * (lm1 - pow4[kl - 1] + 1)\n            else:\n                sl = 0\n\n            ans += (sr - sl + 1) >> 1\n\n        return ans\n```",
-      "stop_reason": "complete",
-      "input_tokens": 661,
-      "output_tokens": 270,
-      "reasoning_tokens": 3719,
-      "cached_input_tokens": 0,
-      "elapsed_seconds": 46.539,
-      "error": null
+      "timestamp": "2026-12-11T06:26:16",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "minimum-cost-to-divide-array-into-subarrays",
-      "timestamp": "2026-12-02T21:04:27",
-      "model_version": "gemini-4-neon",
-      "output_text": "```python\nfrom collections import deque\n\nclass Solution:\n    def minimumCost(self, nums: List[int], cost: List[int], k: int) -> int:\n        n = len(nums)\n        P = [0] * (n + 1)\n        C = [0] * (n + 1)\n        for i in range(n):\n            P[i + 1] = P[i] + nums[i]\n            C[i + 1] = C[i] + cost[i]\n\n        total_c = C[n]\n        hull = deque([(0, 0)])\n        dp = 0\n\n        for r in range(1, n + 1):\n            pr = P[r]\n            cr = C[r]\n            m = pr + k\n\n            while len(hull) >= 2 and (hull[1][1] - hull[0][1]) <= m * (hull[1][0] - hull[0][0]):\n                hull.popleft()\n\n            x0, y0 = hull[0]\n            dp = pr * cr + k * total_c + y0 - m * x0\n\n            x3, y3 = cr, dp\n            while len(hull) >= 2:\n                x1, y1 = hull[-2]\n                x2, y2 = hull[-1]\n                if (y2 - y1) * (x3 - x2) >= (y3 - y2) * (x2 - x1):\n                    hull.pop()\n                else:\n                    break\n            hull.append((x3, y3))\n\n        return dp\n```",
-      "stop_reason": "complete",
-      "input_tokens": 725,
-      "output_tokens": 379,
-      "reasoning_tokens": 4940,
-      "cached_input_tokens": 0,
-      "elapsed_seconds": 40.264,
-      "error": null
+      "timestamp": "2026-12-11T06:26:16",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximize-active-section-with-trade-ii",
-      "timestamp": "2026-12-02T21:05:07",
-      "model_version": "gemini-4-neon",
-      "output_text": "```python\nfrom bisect import bisect_left, bisect_right\nfrom typing import List\n\n\nclass Solution:\n    def maxActiveSectionsAfterTrade(self, s: str, queries: List[List[int]]) -> List[int]:\n        n = len(s)\n        total_ones = s.count('1')\n\n        L = []\n        R = []\n        lengths = []\n        i = 0\n        while i < n:\n            if s[i] == '0':\n                j = s.find('1', i)\n                if j == -1:\n                    j = n\n                L.append(i)\n                R.append(j - 1)\n                lengths.append(j - i)\n                i = j\n            else:\n                j = s.find('0', i)\n                if j == -1:\n                    break\n                i = j\n\n        m = len(lengths)\n        if m <= 1:\n            return [",
-      "stop_reason": "max_tokens",
-      "input_tokens": 1391,
-      "output_tokens": 221,
-      "reasoning_tokens": 9779,
-      "cached_input_tokens": 0,
-      "elapsed_seconds": 77.821,
-      "error": null
+      "timestamp": "2026-12-11T06:26:16",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "count-beautiful-numbers",
-      "timestamp": "2026-12-02T21:06:25",
+      "timestamp": "2026-12-11T06:26:17",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximize-subarrays-after-removing-one-conflicting-pair",
-      "timestamp": "2026-12-02T21:06:25",
+      "timestamp": "2026-12-11T06:26:17",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "longest-common-prefix-of-k-strings-after-removal",
-      "timestamp": "2026-12-02T21:06:26",
+      "timestamp": "2026-12-11T06:26:17",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "longest-special-path-ii",
-      "timestamp": "2026-12-02T21:06:26",
+      "timestamp": "2026-12-11T06:26:18",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "lexicographically-smallest-generated-string",
-      "timestamp": "2026-12-02T21:06:27",
+      "timestamp": "2026-12-11T06:26:18",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "check-if-digits-are-equal-in-string-after-operations-ii",
-      "timestamp": "2026-12-02T21:06:27",
+      "timestamp": "2026-12-11T06:26:18",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximize-the-distance-between-points-on-a-square",
-      "timestamp": "2026-12-02T21:06:28",
+      "timestamp": "2026-12-11T06:26:19",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "permutations-iv",
-      "timestamp": "2026-12-02T21:06:28",
+      "timestamp": "2026-12-11T06:26:19",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "length-of-longest-v-shaped-diagonal-segment",
-      "timestamp": "2026-12-02T21:06:28",
+      "timestamp": "2026-12-11T06:26:19",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "count-substrings-divisible-by-last-digit",
-      "timestamp": "2026-12-02T21:06:29",
+      "timestamp": "2026-12-11T06:26:19",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximize-the-minimum-game-score",
-      "timestamp": "2026-12-02T21:06:29",
+      "timestamp": "2026-12-11T06:26:20",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "separate-squares-ii",
-      "timestamp": "2026-12-02T21:06:29",
+      "timestamp": "2026-12-11T06:26:20",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "shortest-matching-substring",
-      "timestamp": "2026-12-02T21:06:30",
+      "timestamp": "2026-12-11T06:26:20",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "minimum-increments-for-target-multiples-in-an-array",
-      "timestamp": "2026-12-02T21:06:30",
+      "timestamp": "2026-12-11T06:26:20",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximum-difference-between-even-and-odd-frequency-ii",
-      "timestamp": "2026-12-02T21:06:30",
+      "timestamp": "2026-12-11T06:26:21",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "frequencies-of-shortest-supersequences",
-      "timestamp": "2026-12-02T21:06:31",
+      "timestamp": "2026-12-11T06:26:21",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "minimum-cost-good-caption",
-      "timestamp": "2026-12-02T21:06:31",
+      "timestamp": "2026-12-11T06:26:21",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "count-non-decreasing-subarrays-after-k-operations",
-      "timestamp": "2026-12-02T21:06:32",
+      "timestamp": "2026-12-11T06:26:22",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "longest-special-path",
-      "timestamp": "2026-12-02T21:06:32",
+      "timestamp": "2026-12-11T06:26:22",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "manhattan-distances-of-all-arrangements-of-pieces",
-      "timestamp": "2026-12-02T21:06:32",
+      "timestamp": "2026-12-11T06:26:22",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "subsequences-with-a-unique-middle-mode-ii",
-      "timestamp": "2026-12-02T21:06:33",
+      "timestamp": "2026-12-11T06:26:22",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "count-the-number-of-arrays-with-k-matching-adjacent-elements",
-      "timestamp": "2026-12-02T21:06:33",
+      "timestamp": "2026-12-11T06:26:23",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "find-the-lexicographically-largest-string-from-the-box-ii",
-      "timestamp": "2026-12-02T21:06:33",
+      "timestamp": "2026-12-11T06:26:23",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximize-subarray-sum-after-removing-all-occurrences-of-one-element",
-      "timestamp": "2026-12-02T21:06:34",
+      "timestamp": "2026-12-11T06:26:23",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "smallest-substring-with-identical-characters-i",
-      "timestamp": "2026-12-02T21:06:34",
+      "timestamp": "2026-12-11T06:26:23",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "longest-palindrome-after-substring-concatenation-i",
-      "timestamp": "2026-12-02T21:06:34",
+      "timestamp": "2026-12-11T06:26:24",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "properties-graph",
-      "timestamp": "2026-12-02T21:06:35",
+      "timestamp": "2026-12-11T06:26:24",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "find-the-minimum-amount-of-time-to-brew-potions",
-      "timestamp": "2026-12-02T21:06:35",
+      "timestamp": "2026-12-11T06:26:24",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximize-score-after-pair-deletions",
-      "timestamp": "2026-12-02T21:06:36",
+      "timestamp": "2026-12-11T06:26:25",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximize-active-section-with-trade-i",
-      "timestamp": "2026-12-02T21:06:36",
+      "timestamp": "2026-12-11T06:26:25",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "closest-equal-element-queries",
-      "timestamp": "2026-12-02T21:06:36",
+      "timestamp": "2026-12-11T06:26:25",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "zero-array-transformation-iv",
-      "timestamp": "2026-12-02T21:06:37",
+      "timestamp": "2026-12-11T06:26:25",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "choose-k-elements-with-maximum-sum",
-      "timestamp": "2026-12-02T21:06:37",
+      "timestamp": "2026-12-11T06:26:26",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "fruits-into-baskets-iii",
-      "timestamp": "2026-12-02T21:06:37",
+      "timestamp": "2026-12-11T06:26:26",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "apply-substitutions",
-      "timestamp": "2026-12-02T21:06:38",
+      "timestamp": "2026-12-11T06:26:26",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "longest-palindromic-subsequence-after-at-most-k-operations",
-      "timestamp": "2026-12-02T21:06:38",
+      "timestamp": "2026-12-11T06:26:27",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "sum-of-k-subarrays-with-length-at-least-m",
-      "timestamp": "2026-12-02T21:06:38",
+      "timestamp": "2026-12-11T06:26:27",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximize-profit-from-task-assignment",
-      "timestamp": "2026-12-02T21:06:39",
+      "timestamp": "2026-12-11T06:26:27",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximum-sum-with-at-most-k-elements",
-      "timestamp": "2026-12-02T21:06:39",
+      "timestamp": "2026-12-11T06:26:27",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximum-coin-collection",
-      "timestamp": "2026-12-02T21:06:39",
+      "timestamp": "2026-12-11T06:26:28",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "find-the-number-of-copy-arrays",
-      "timestamp": "2026-12-02T21:06:40",
+      "timestamp": "2026-12-11T06:26:28",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "find-minimum-cost-to-remove-array-elements",
-      "timestamp": "2026-12-02T21:06:40",
+      "timestamp": "2026-12-11T06:26:28",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "eat-pizzas",
-      "timestamp": "2026-12-02T21:06:40",
+      "timestamp": "2026-12-11T06:26:28",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "select-k-disjoint-special-substrings",
-      "timestamp": "2026-12-02T21:06:41",
+      "timestamp": "2026-12-11T06:26:29",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "longest-common-prefix-after-at-most-one-removal",
-      "timestamp": "2026-12-02T21:06:41",
+      "timestamp": "2026-12-11T06:26:29",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "sort-matrix-by-diagonals",
-      "timestamp": "2026-12-02T21:06:42",
+      "timestamp": "2026-12-11T06:26:29",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "assign-elements-to-groups-with-constraints",
-      "timestamp": "2026-12-02T21:06:42",
+      "timestamp": "2026-12-11T06:26:29",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "separate-squares-i",
-      "timestamp": "2026-12-02T21:06:42",
+      "timestamp": "2026-12-11T06:26:30",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximum-manhattan-distance-after-k-changes",
-      "timestamp": "2026-12-02T21:06:43",
+      "timestamp": "2026-12-11T06:26:30",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "count-mentions-per-user",
-      "timestamp": "2026-12-02T21:06:43",
+      "timestamp": "2026-12-11T06:26:30",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximum-frequency-after-subarray-operation",
-      "timestamp": "2026-12-02T21:06:43",
+      "timestamp": "2026-12-11T06:26:31",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "permutations-iii",
-      "timestamp": "2026-12-02T21:06:44",
+      "timestamp": "2026-12-11T06:26:31",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "reschedule-meetings-for-maximum-free-time-i",
-      "timestamp": "2026-12-02T21:06:44",
+      "timestamp": "2026-12-11T06:26:31",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "reschedule-meetings-for-maximum-free-time-ii",
-      "timestamp": "2026-12-02T21:06:44",
+      "timestamp": "2026-12-11T06:26:31",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     },
     {
       "task_id": "maximum-and-minimum-sums-of-at-most-size-k-subsequences",
-      "timestamp": "2026-12-02T21:06:45",
+      "timestamp": "2026-12-11T06:26:32",
       "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap or wait before retrying.', 'status': 'RESOURCE_EXHAUSTED'}}"
     }
   ]

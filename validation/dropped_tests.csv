@@ -1,0 +1,700 @@
+task_id,test_index,reason
+minimum-cost-to-reach-every-position,21,"cost has 11 values outside [1, 100], e.g. 200"
+minimum-cost-to-reach-every-position,73,"cost has 5 values outside [1, 100], e.g. 110"
+maximum-containers-on-a-ship,30,"w=1001 outside [1, 1000]"
+maximum-containers-on-a-ship,32,"w=1200 outside [1, 1000]"
+maximum-containers-on-a-ship,65,"w=5000 outside [1, 1000]"
+maximum-containers-on-a-ship,78,"w=1000000000 outside [1, 1000]"
+phone-number-prefix,69,"len(numbers)=59 outside [2, 50]"
+phone-number-prefix,77,a number is not 1-50 digits
+fruits-into-baskets-ii,3,fruits/baskets lengths differ (3 vs 5)
+fruits-into-baskets-ii,35,fruits/baskets lengths differ (3 vs 5)
+fruits-into-baskets-ii,47,fruits/baskets lengths differ (4 vs 8)
+fruits-into-baskets-ii,60,fruits/baskets lengths differ (3 vs 10)
+fruits-into-baskets-ii,64,fruits/baskets lengths differ (4 vs 10)
+fruits-into-baskets-ii,72,fruits/baskets lengths differ (4 vs 10)
+fruits-into-baskets-ii,86,fruits/baskets lengths differ (5 vs 10)
+unique-3-digit-even-numbers,30,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,31,"len(digits)=14 outside [3, 10]"
+unique-3-digit-even-numbers,33,"len(digits)=20 outside [3, 10]"
+unique-3-digit-even-numbers,36,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,40,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,42,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,45,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,52,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,54,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,55,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,58,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,60,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,62,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,63,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,65,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,66,"len(digits)=14 outside [3, 10]"
+unique-3-digit-even-numbers,75,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,84,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,90,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,96,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,101,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,107,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,108,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,113,"len(digits)=12 outside [3, 10]"
+unique-3-digit-even-numbers,120,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,121,"len(digits)=11 outside [3, 10]"
+unique-3-digit-even-numbers,123,"len(digits)=11 outside [3, 10]"
+find-the-largest-almost-missing-integer,31,"nums has 6 values outside [0, 50], e.g. 55"
+find-the-largest-almost-missing-integer,38,"nums has 4 values outside [0, 50], e.g. 60"
+find-the-largest-almost-missing-integer,39,"nums has 5 values outside [0, 50], e.g. 55"
+find-the-largest-almost-missing-integer,47,"nums has 1 values outside [0, 50], e.g. 55"
+find-the-largest-almost-missing-integer,50,"nums has 5 values outside [0, 50], e.g. 60"
+find-the-largest-almost-missing-integer,51,"len(nums)=51 outside [1, 50]"
+find-the-largest-almost-missing-integer,73,"nums has 10 values outside [0, 50], e.g. 53"
+find-the-largest-almost-missing-integer,77,"len(nums)=65 outside [1, 50]"
+find-the-largest-almost-missing-integer,78,"len(nums)=51 outside [1, 50]"
+find-the-largest-almost-missing-integer,80,"nums has 8 values outside [0, 50], e.g. 67"
+find-the-largest-almost-missing-integer,89,"nums has 3 values outside [0, 50], e.g. 55"
+find-the-largest-almost-missing-integer,91,"nums has 1 values outside [0, 50], e.g. 60"
+find-the-largest-almost-missing-integer,92,"nums has 4 values outside [0, 50], e.g. 60"
+find-the-largest-almost-missing-integer,97,"nums has 2 values outside [0, 50], e.g. 55"
+find-the-largest-almost-missing-integer,112,"nums has 6 values outside [0, 50], e.g. 67"
+check-if-digits-are-equal-in-string-after-operations-i,20,"len(s)=2 outside [3, 100]"
+transform-array-by-parity,9,"nums has 1 values outside [1, 1000], e.g. 1001"
+transform-array-by-parity,20,"nums has 5 values outside [1, 1000], e.g. 1001"
+transform-array-by-parity,27,"nums has 5 values outside [1, 1000], e.g. 1011"
+transform-array-by-parity,30,"nums has 10 values outside [1, 1000], e.g. 1111"
+transform-array-by-parity,47,"nums has 10 values outside [1, 1000], e.g. 1010"
+transform-array-by-parity,48,"nums has 4 values outside [1, 1000], e.g. 1001"
+transform-array-by-parity,61,"nums has 1 values outside [1, 1000], e.g. 0"
+transform-array-by-parity,80,"nums has 3 values outside [1, 1000], e.g. 1024"
+transform-array-by-parity,82,"nums has 1 values outside [1, 1000], e.g. 0"
+transform-array-by-parity,84,"nums has 1 values outside [1, 1000], e.g. 0"
+transform-array-by-parity,89,"nums has 7 values outside [1, 1000], e.g. 1234"
+transform-array-by-parity,102,"nums has 1 values outside [1, 1000], e.g. 1010"
+sum-of-good-numbers,57,"nums has 1 values outside [1, 1000], e.g. 1100"
+sum-of-good-numbers,67,"nums has 1 values outside [1, 1000], e.g. 0"
+sum-of-good-numbers,70,"nums has 2 values outside [1, 1000], e.g. 0"
+sum-of-good-numbers,76,"nums has 1 values outside [1, 1000], e.g. 0"
+sum-of-good-numbers,95,"nums has 1 values outside [1, 1000], e.g. 0"
+maximum-difference-between-even-and-odd-frequency-i,0,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,1,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,2,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,3,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,5,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,8,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,11,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,15,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,16,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,18,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,19,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,21,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,22,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,23,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,25,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,26,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,35,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,37,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,43,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,46,guarantee broken: s has no character with odd frequency and one with even frequency
+maximum-difference-between-even-and-odd-frequency-i,48,guarantee broken: s has no character with odd frequency and one with even frequency
+count-partitions-with-even-sum-difference,11,"nums has 11 values outside [1, 100], e.g. 101"
+count-partitions-with-even-sum-difference,13,"nums has 6 values outside [1, 100], e.g. 105"
+count-partitions-with-even-sum-difference,14,"nums has 17 values outside [1, 100], e.g. 109"
+count-partitions-with-even-sum-difference,15,"nums has 9 values outside [1, 100], e.g. 200"
+count-partitions-with-even-sum-difference,16,"nums has 10 values outside [1, 100], e.g. 101"
+count-partitions-with-even-sum-difference,24,"nums has 5 values outside [1, 100], e.g. 101"
+count-partitions-with-even-sum-difference,30,"len(nums)=101 outside [2, 100]"
+count-partitions-with-even-sum-difference,39,"nums has 18 values outside [1, 100], e.g. 101"
+count-partitions-with-even-sum-difference,43,"nums has 53 values outside [1, 100], e.g. 101"
+count-partitions-with-even-sum-difference,51,"nums has 4 values outside [1, 100], e.g. 101"
+count-partitions-with-even-sum-difference,70,"nums has 9 values outside [1, 100], e.g. 144"
+count-partitions-with-even-sum-difference,75,"nums has 4 values outside [1, 100], e.g. 101"
+count-partitions-with-even-sum-difference,81,"nums has 4 values outside [1, 100], e.g. 128"
+count-partitions-with-even-sum-difference,86,"len(nums)=106 outside [2, 100]"
+count-partitions-with-even-sum-difference,90,"nums has 5 values outside [1, 100], e.g. 110"
+find-valid-pair-of-adjacent-digits-in-string,67,s contains ['0']
+find-valid-pair-of-adjacent-digits-in-string,121,"len(s)=105 outside [2, 100]"
+sum-of-variable-length-subarrays,63,"nums has 3 values outside [1, 1000], e.g. 0"
+sum-of-variable-length-subarrays,69,"nums has 1 values outside [1, 1000], e.g. 0"
+sum-of-variable-length-subarrays,88,"nums has 1 values outside [1, 1000], e.g. 0"
+sum-of-variable-length-subarrays,92,"nums has 1 values outside [1, 1000], e.g. 0"
+zigzag-grid-traversal-with-skip,16,"grid has 12 values outside [1, 2500], e.g. 3000"
+zigzag-grid-traversal-with-skip,23,"grid has 3 values outside [1, 2500], e.g. 0"
+zigzag-grid-traversal-with-skip,44,"grid has 2 values outside [1, 2500], e.g. 0"
+zigzag-grid-traversal-with-skip,63,"grid has 16 values outside [1, 2500], e.g. 3000"
+maximum-difference-between-adjacent-elements-in-a-circular-array,62,"len(nums)=101 outside [2, 100]"
+maximum-difference-between-adjacent-elements-in-a-circular-array,66,"nums has 8 values outside [-100, 100], e.g. 125"
+maximum-difference-between-adjacent-elements-in-a-circular-array,90,"nums has 16 values outside [-100, 100], e.g. 200"
+maximum-difference-between-adjacent-elements-in-a-circular-array,111,"nums has 6 values outside [-100, 100], e.g. 200"
+maximum-subarray-with-equal-products,0,"nums has 7 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,4,"nums has 2 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,6,"nums has 3 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,10,"nums has 2 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,11,"nums has 5 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,19,"nums has 4 values outside [1, 10], e.g. 14"
+maximum-subarray-with-equal-products,21,"nums has 3 values outside [1, 10], e.g. 15"
+maximum-subarray-with-equal-products,22,"nums has 6 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,29,"nums has 12 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,30,"nums has 9 values outside [1, 10], e.g. 14"
+maximum-subarray-with-equal-products,31,"nums has 6 values outside [1, 10], e.g. 16"
+maximum-subarray-with-equal-products,32,"nums has 5 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,33,"nums has 7 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,34,"nums has 10 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,35,"nums has 16 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,36,"nums has 8 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,37,"nums has 10 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,38,"nums has 8 values outside [1, 10], e.g. 15"
+maximum-subarray-with-equal-products,39,"nums has 11 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,40,"nums has 8 values outside [1, 10], e.g. 15"
+maximum-subarray-with-equal-products,41,"nums has 3 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,43,"nums has 14 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,44,"nums has 8 values outside [1, 10], e.g. 14"
+maximum-subarray-with-equal-products,46,"nums has 10 values outside [1, 10], e.g. 15"
+maximum-subarray-with-equal-products,48,"nums has 9 values outside [1, 10], e.g. 16"
+maximum-subarray-with-equal-products,49,"nums has 2 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,50,"nums has 10 values outside [1, 10], e.g. 18"
+maximum-subarray-with-equal-products,51,"nums has 10 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,52,"nums has 8 values outside [1, 10], e.g. 15"
+maximum-subarray-with-equal-products,53,"nums has 12 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,54,"nums has 10 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,56,"nums has 9 values outside [1, 10], e.g. 16"
+maximum-subarray-with-equal-products,58,"nums has 11 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,61,"nums has 11 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,62,"nums has 16 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,64,"nums has 9 values outside [1, 10], e.g. 14"
+maximum-subarray-with-equal-products,65,"nums has 10 values outside [1, 10], e.g. 15"
+maximum-subarray-with-equal-products,66,"nums has 9 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,67,"nums has 17 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,69,"nums has 17 values outside [1, 10], e.g. 16"
+maximum-subarray-with-equal-products,70,"nums has 12 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,72,"nums has 10 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,73,"nums has 6 values outside [1, 10], e.g. 18"
+maximum-subarray-with-equal-products,77,"nums has 10 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,78,"nums has 8 values outside [1, 10], e.g. 27"
+maximum-subarray-with-equal-products,79,"nums has 12 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,80,"nums has 5 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,82,"nums has 13 values outside [1, 10], e.g. 27"
+maximum-subarray-with-equal-products,83,"nums has 9 values outside [1, 10], e.g. 20"
+maximum-subarray-with-equal-products,84,"nums has 14 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,85,"nums has 6 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,86,"nums has 9 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,87,"nums has 12 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,88,"nums has 9 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,89,"nums has 7 values outside [1, 10], e.g. 27"
+maximum-subarray-with-equal-products,90,"nums has 5 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,91,"nums has 4 values outside [1, 10], e.g. 16"
+maximum-subarray-with-equal-products,92,"nums has 15 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,94,"nums has 5 values outside [1, 10], e.g. 16"
+maximum-subarray-with-equal-products,95,"nums has 11 values outside [1, 10], e.g. 20"
+maximum-subarray-with-equal-products,99,"nums has 8 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,101,"nums has 13 values outside [1, 10], e.g. 14"
+maximum-subarray-with-equal-products,102,"nums has 14 values outside [1, 10], e.g. 15"
+maximum-subarray-with-equal-products,103,"nums has 9 values outside [1, 10], e.g. 27"
+maximum-subarray-with-equal-products,104,"nums has 10 values outside [1, 10], e.g. 16"
+maximum-subarray-with-equal-products,105,"nums has 15 values outside [1, 10], e.g. 11"
+maximum-subarray-with-equal-products,107,"nums has 9 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,108,"nums has 14 values outside [1, 10], e.g. 18"
+maximum-subarray-with-equal-products,110,"nums has 6 values outside [1, 10], e.g. 20"
+maximum-subarray-with-equal-products,111,"nums has 9 values outside [1, 10], e.g. 18"
+maximum-subarray-with-equal-products,112,"nums has 7 values outside [1, 10], e.g. 16"
+maximum-subarray-with-equal-products,113,"nums has 9 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,114,"nums has 9 values outside [1, 10], e.g. 20"
+maximum-subarray-with-equal-products,118,"nums has 10 values outside [1, 10], e.g. 20"
+maximum-subarray-with-equal-products,119,"nums has 8 values outside [1, 10], e.g. 27"
+maximum-subarray-with-equal-products,120,"nums has 6 values outside [1, 10], e.g. 15"
+maximum-subarray-with-equal-products,122,"nums has 12 values outside [1, 10], e.g. 12"
+maximum-subarray-with-equal-products,124,"nums has 14 values outside [1, 10], e.g. 20"
+maximum-subarray-with-equal-products,125,"nums has 13 values outside [1, 10], e.g. 12"
+minimum-operations-to-make-columns-strictly-increasing,11,"grid has 1 values outside [0, 2499], e.g. 2500"
+minimum-operations-to-make-columns-strictly-increasing,19,"grid has 6 values outside [0, 2499], e.g. 10000"
+minimum-operations-to-make-columns-strictly-increasing,32,"grid has 3 values outside [0, 2499], e.g. 2500"
+minimum-operations-to-make-columns-strictly-increasing,37,"grid has 10 values outside [0, 2499], e.g. 2500"
+minimum-operations-to-make-columns-strictly-increasing,47,"grid has 1 values outside [0, 2499], e.g. 2500"
+minimum-operations-to-make-columns-strictly-increasing,51,"grid has 2 values outside [0, 2499], e.g. -1"
+minimum-operations-to-make-columns-strictly-increasing,67,"grid has 2 values outside [0, 2499], e.g. -1"
+minimum-operations-to-make-columns-strictly-increasing,80,"grid has 1 values outside [0, 2499], e.g. 2500"
+minimum-operations-to-make-columns-strictly-increasing,90,"grid has 1 values outside [0, 2499], e.g. 2500"
+substring-matching-pattern,0,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,1,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,10,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,13,p has 8 '*' (exactly one allowed)
+substring-matching-pattern,14,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,15,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,16,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,18,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,19,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,21,p has 5 '*' (exactly one allowed)
+substring-matching-pattern,22,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,26,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,27,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,28,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,29,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,30,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,31,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,37,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,38,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,39,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,41,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,42,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,44,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,45,p has 5 '*' (exactly one allowed)
+substring-matching-pattern,46,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,47,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,49,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,50,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,51,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,52,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,53,p has 5 '*' (exactly one allowed)
+substring-matching-pattern,54,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,55,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,57,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,58,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,59,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,61,p has 9 '*' (exactly one allowed)
+substring-matching-pattern,62,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,63,p has 10 '*' (exactly one allowed)
+substring-matching-pattern,66,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,67,p has 6 '*' (exactly one allowed)
+substring-matching-pattern,68,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,71,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,74,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,75,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,76,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,77,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,78,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,82,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,83,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,85,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,86,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,88,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,89,p has 5 '*' (exactly one allowed)
+substring-matching-pattern,90,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,91,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,92,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,93,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,94,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,95,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,96,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,97,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,98,p has 7 '*' (exactly one allowed)
+substring-matching-pattern,99,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,100,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,104,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,105,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,106,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,107,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,108,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,109,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,110,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,112,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,114,p has 9 '*' (exactly one allowed)
+substring-matching-pattern,115,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,116,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,117,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,118,p has 8 '*' (exactly one allowed)
+substring-matching-pattern,120,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,121,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,122,p has 5 '*' (exactly one allowed)
+substring-matching-pattern,124,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,125,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,126,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,128,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,129,p has 11 '*' (exactly one allowed)
+substring-matching-pattern,130,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,131,p has 10 '*' (exactly one allowed)
+substring-matching-pattern,137,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,139,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,142,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,143,p has 12 '*' (exactly one allowed)
+substring-matching-pattern,144,p has 10 '*' (exactly one allowed)
+substring-matching-pattern,147,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,149,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,151,p has 11 '*' (exactly one allowed)
+substring-matching-pattern,152,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,153,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,154,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,155,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,156,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,157,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,158,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,159,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,160,p has 9 '*' (exactly one allowed)
+substring-matching-pattern,161,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,165,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,166,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,168,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,170,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,172,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,174,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,176,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,178,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,179,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,182,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,183,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,184,p has 10 '*' (exactly one allowed)
+substring-matching-pattern,185,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,186,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,187,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,194,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,195,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,197,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,198,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,203,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,204,p has 3 '*' (exactly one allowed)
+substring-matching-pattern,205,p has 4 '*' (exactly one allowed)
+substring-matching-pattern,206,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,207,p has 2 '*' (exactly one allowed)
+substring-matching-pattern,208,p has 3 '*' (exactly one allowed)
+minimum-number-of-operations-to-make-elements-in-array-distinct,78,"nums has 2 values outside [1, 100], e.g. 0"
+button-with-longest-push-time,57,"index/time has 5 values outside [1, 100000], e.g. 200000"
+count-subarrays-of-length-three-with-a-condition,24,"nums has 1 values outside [-100, 100], e.g. 150"
+count-subarrays-of-length-three-with-a-condition,28,"nums has 1 values outside [-100, 100], e.g. 150"
+count-subarrays-of-length-three-with-a-condition,31,"nums has 3 values outside [-100, 100], e.g. 150"
+count-subarrays-of-length-three-with-a-condition,34,"nums has 2 values outside [-100, 100], e.g. 150"
+count-subarrays-of-length-three-with-a-condition,44,"nums has 7 values outside [-100, 100], e.g. 200"
+count-subarrays-of-length-three-with-a-condition,45,"nums has 2 values outside [-100, 100], e.g. 125"
+count-subarrays-of-length-three-with-a-condition,57,"nums has 9 values outside [-100, 100], e.g. -200"
+count-subarrays-of-length-three-with-a-condition,66,"nums has 2 values outside [-100, 100], e.g. 125"
+count-subarrays-of-length-three-with-a-condition,67,"nums has 9 values outside [-100, 100], e.g. 200"
+count-subarrays-of-length-three-with-a-condition,75,"nums has 3 values outside [-100, 100], e.g. 125"
+count-subarrays-of-length-three-with-a-condition,79,"nums has 1 values outside [-100, 100], e.g. 200"
+count-subarrays-of-length-three-with-a-condition,117,"nums has 4 values outside [-100, 100], e.g. 125"
+count-subarrays-of-length-three-with-a-condition,118,"nums has 3 values outside [-100, 100], e.g. 150"
+count-subarrays-of-length-three-with-a-condition,124,"nums has 11 values outside [-100, 100], e.g. 198"
+smallest-number-with-all-set-bits,8,"n=1024 outside [1, 1000]"
+smallest-number-with-all-set-bits,32,"n=2047 outside [1, 1000]"
+smallest-number-with-all-set-bits,38,"n=1001 outside [1, 1000]"
+smallest-number-with-all-set-bits,48,"n=1023 outside [1, 1000]"
+make-array-elements-equal-to-zero,105,"nums has 1 values outside [0, 100], e.g. 110"
+longest-palindrome-after-substring-concatenation-ii,90,"s/t contains [' ', 'A', 'P']"
+minimum-operations-to-make-elements-within-k-subarrays-equal,21,"k * x=28 outside [2, 27]"
+minimum-operations-to-make-elements-within-k-subarrays-equal,22,"nums has 3 values outside [-1000000, 1000000], e.g. 1000001"
+minimum-operations-to-make-elements-within-k-subarrays-equal,27,"k * x=16 outside [2, 15]"
+minimum-operations-to-make-array-elements-zero,5,a query breaks 1 <= l < r <= 10^9
+minimum-operations-to-make-array-elements-zero,11,a query breaks 1 <= l < r <= 10^9
+minimum-operations-to-make-array-elements-zero,53,a query breaks 1 <= l < r <= 10^9
+minimum-operations-to-make-array-elements-zero,58,a query breaks 1 <= l < r <= 10^9
+minimum-operations-to-make-array-elements-zero,63,a query breaks 1 <= l < r <= 10^9
+minimum-operations-to-make-array-elements-zero,84,a query breaks 1 <= l < r <= 10^9
+minimum-cost-to-divide-array-into-subarrays,61,"nums/cost has 5 values outside [1, 1000], e.g. 1100"
+minimum-cost-to-divide-array-into-subarrays,76,"nums/cost has 1 values outside [1, 1000], e.g. 0"
+count-beautiful-numbers,30,"1 <= l <= r < 10^9 broken (l=123456789, r=2147483647)"
+count-beautiful-numbers,41,"1 <= l <= r < 10^9 broken (l=1, r=1000000000)"
+count-beautiful-numbers,43,"1 <= l <= r < 10^9 broken (l=987654321, r=1000000000)"
+maximize-subarrays-after-removing-one-conflicting-pair,18,a pair has equal ends
+maximize-subarrays-after-removing-one-conflicting-pair,27,"len(conflictingPairs)=28 outside [1, 16]"
+maximize-subarrays-after-removing-one-conflicting-pair,42,"len(conflictingPairs)=45 outside [1, 20]"
+maximize-subarrays-after-removing-one-conflicting-pair,60,"len(conflictingPairs)=33 outside [1, 30]"
+longest-common-prefix-of-k-strings-after-removal,167,a word is not 1-10^4 letters
+longest-special-path-ii,9,len(edges)=30 != n - 1 = 31; edges are not connected (not a tree)
+longest-special-path-ii,10,len(edges)=40 != n - 1 = 42; edges are not connected (not a tree)
+longest-special-path-ii,11,len(edges)=35 != n - 1 = 39; edges are not connected (not a tree)
+longest-special-path-ii,16,len(edges)=26 != n - 1 = 27; edges are not connected (not a tree)
+longest-special-path-ii,18,len(edges)=39 != n - 1 = 52; edges are not connected (not a tree)
+longest-special-path-ii,24,len(edges)=24 != n - 1 = 25; edges are not connected (not a tree)
+longest-special-path-ii,27,"len(edges)=29 != n - 1 = 39; edge length=1100 outside [1, 1000]; edge length=1200 outside [1, 1000]; edge length=1300 outside [1, 1000]; edge length=1400 outside [1, 1000]; edge length=1500 outside [1, 1000]; edge length=1600 outside [1, 1000]; edge length=1700 outside [1, 1000]; edge length=1800 outside [1, 1000]; edge length=1900 outside [1, 1000]; edge length=2000 outside [1, 1000]; edge length=2100 outside [1, 1000]; edge length=2200 outside [1, 1000]; edge length=2300 outside [1, 1000]; edge length=2400 outside [1, 1000]; edge length=2500 outside [1, 1000]; edge length=2600 outside [1, 1000]; edge length=2700 outside [1, 1000]; edge length=2800 outside [1, 1000]; edge length=2900 outside [1, 1000]; edges are not connected (not a tree)"
+longest-special-path-ii,29,len(edges)=43 != n - 1 = 51; edges are not connected (not a tree)
+longest-special-path-ii,33,len(edges)=14 != n - 1 = 15; edges are not connected (not a tree)
+longest-special-path-ii,35,len(edges)=26 != n - 1 = 27; edges are not connected (not a tree)
+maximize-the-distance-between-points-on-a-square,1,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,2,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,7,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,14,"len(points)=25 outside [4, 20]; a point is not on the boundary of the square; points are not unique"
+maximize-the-distance-between-points-on-a-square,18,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,19,"len(points)=52 outside [4, 36]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,21,"len(points)=81 outside [4, 32]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,23,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,24,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,25,"len(points)=25 outside [4, 20]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,26,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,27,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,28,"len(points)=56 outside [4, 28]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,30,"len(points)=72 outside [4, 40]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,31,"len(points)=50 outside [4, 36]; a point is not on the boundary of the square; points are not unique"
+maximize-the-distance-between-points-on-a-square,35,"len(points)=36 outside [4, 20]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,38,"len(points)=34 outside [4, 24]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,42,"len(points)=90 outside [4, 36]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,43,"len(points)=69 outside [4, 48]; k=30 outside [4, 25]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,45,"len(points)=32 outside [4, 24]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,47,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,49,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,50,"len(points)=36 outside [4, 20]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,53,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,55,"len(points)=25 outside [4, 20]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,56,"len(points)=33 outside [4, 24]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,57,"k=30 outside [4, 25]"
+maximize-the-distance-between-points-on-a-square,58,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,62,"len(points)=64 outside [4, 28]; a point is not on the boundary of the square"
+maximize-the-distance-between-points-on-a-square,63,a point is not on the boundary of the square
+maximize-the-distance-between-points-on-a-square,65,"len(points)=49 outside [4, 24]; a point is not on the boundary of the square"
+permutations-iv,46,"k=2432902008176640000 outside [1, 1000000000000000]"
+permutations-iv,87,"k=2000000000000000000 outside [1, 1000000000000000]"
+maximize-the-minimum-game-score,80,"points has 3 values outside [1, 1000000], e.g. 2000000"
+separate-squares-ii,15,"square [75, 75, 12.5] is not all integers; square [100, 100, 6.25] is not all integers"
+separate-squares-ii,17,"square [150, 150, 12.5] is not all integers; square [200, 200, 6.25] is not all integers; square [250, 250, 3.125] is not all integers"
+separate-squares-ii,18,"square [40, 40, 62.5] is not all integers; square [50, 50, 31.25] is not all integers; square [60, 60, 15.625] is not all integers"
+separate-squares-ii,25,"side length=0.5 outside [1, 1000000000]; square [0.5, 0.5, 0.5] is not all integers; side length=0.5 outside [1, 1000000000]; square [0.5, 1.5, 0.5] is not all integers; side length=0.5 outside [1, 1000000000]; square [1.5, 0.5, 0.5] is not all integers; side length=0.5 outside [1, 1000000000]; square [1.5, 1.5, 0.5] is not all integers"
+separate-squares-ii,29,"square [750, 750, 62.5] is not all integers; square [1000, 1000, 31.25] is not all integers"
+separate-squares-ii,35,"square [30, 30, 12.5] is not all integers; square [40, 40, 6.25] is not all integers"
+separate-squares-ii,56,"square [1.5, 0.5, 1] is not all integers"
+separate-squares-ii,60,total area > 1e+15
+separate-squares-ii,79,"square [700, 700, 12.5] is not all integers"
+separate-squares-ii,95,"square [60, 60, 12.5] is not all integers"
+separate-squares-ii,99,total area > 1e+15
+separate-squares-ii,102,"square [75, 75, 12.5] is not all integers; square [100, 100, 6.25] is not all integers; square [125, 125, 3.125] is not all integers"
+shortest-matching-substring,14,"len(s)=0 outside [1, 100000]"
+minimum-increments-for-target-multiples-in-an-array,69,"len(target)=5 outside [1, 4]"
+minimum-increments-for-target-multiples-in-an-array,142,"len(target)=5 outside [1, 4]"
+maximum-difference-between-even-and-odd-frequency-ii,0,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,5,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,6,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,11,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,13,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,15,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,16,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,17,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,18,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,19,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,21,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,27,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,28,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,31,s contains ['5']
+maximum-difference-between-even-and-odd-frequency-ii,37,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,43,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,45,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,47,s contains ['5']
+maximum-difference-between-even-and-odd-frequency-ii,51,s contains ['5']
+maximum-difference-between-even-and-odd-frequency-ii,53,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,58,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,60,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,62,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,64,s contains ['5']
+maximum-difference-between-even-and-odd-frequency-ii,70,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,75,s contains ['5']
+maximum-difference-between-even-and-odd-frequency-ii,83,"s contains ['5', '6', '7', '8', '9']"
+maximum-difference-between-even-and-odd-frequency-ii,100,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,109,s contains ['5']
+maximum-difference-between-even-and-odd-frequency-ii,110,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+maximum-difference-between-even-and-odd-frequency-ii,122,s contains ['5']
+maximum-difference-between-even-and-odd-frequency-ii,125,guarantee broken: no substring of length >= k has an odd- and a (non-zero) even-frequency character
+frequencies-of-shortest-supersequences,14,26 unique letters (at most 16)
+frequencies-of-shortest-supersequences,21,a word is not of length 2
+frequencies-of-shortest-supersequences,23,a word is not of length 2
+frequencies-of-shortest-supersequences,27,a word is not of length 2
+frequencies-of-shortest-supersequences,28,26 unique letters (at most 16)
+frequencies-of-shortest-supersequences,32,words are not unique
+frequencies-of-shortest-supersequences,33,words are not unique
+frequencies-of-shortest-supersequences,34,26 unique letters (at most 16)
+frequencies-of-shortest-supersequences,35,a word is not of length 2
+frequencies-of-shortest-supersequences,36,a word is not of length 2
+frequencies-of-shortest-supersequences,37,words are not unique
+frequencies-of-shortest-supersequences,41,words are not unique
+frequencies-of-shortest-supersequences,42,words are not unique
+frequencies-of-shortest-supersequences,45,a word is not of length 2
+frequencies-of-shortest-supersequences,46,words are not unique
+frequencies-of-shortest-supersequences,47,a word is not of length 2
+frequencies-of-shortest-supersequences,51,a word is not of length 2
+frequencies-of-shortest-supersequences,52,a word is not of length 2
+frequencies-of-shortest-supersequences,54,words are not unique
+frequencies-of-shortest-supersequences,55,a word is not of length 2
+frequencies-of-shortest-supersequences,57,a word is not of length 2; words are not unique
+frequencies-of-shortest-supersequences,58,a word is not of length 2
+frequencies-of-shortest-supersequences,59,a word is not of length 2
+frequencies-of-shortest-supersequences,64,a word is not of length 2
+frequencies-of-shortest-supersequences,68,a word is not of length 2
+frequencies-of-shortest-supersequences,69,a word is not of length 2
+frequencies-of-shortest-supersequences,71,a word is not of length 2
+frequencies-of-shortest-supersequences,73,a word is not of length 2
+frequencies-of-shortest-supersequences,138,words are not unique
+count-non-decreasing-subarrays-after-k-operations,12,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,16,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,20,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,24,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,45,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,55,"nums has 2 values outside [1, 1000000000], e.g. 0"
+count-non-decreasing-subarrays-after-k-operations,64,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,67,"k=4500000000 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,85,"nums has 5 values outside [1, 1000000000], e.g. 0"
+count-non-decreasing-subarrays-after-k-operations,87,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,98,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,116,"k=0 outside [1, 1000000000]"
+count-non-decreasing-subarrays-after-k-operations,128,"k=0 outside [1, 1000000000]"
+longest-special-path,17,len(edges)=8 != n - 1 = 9; edges are not connected (not a tree)
+count-the-number-of-arrays-with-k-matching-adjacent-elements,0,"k=5 outside [0, 4]"
+find-the-lexicographically-largest-string-from-the-box-ii,40,"numFriends=100 outside [1, 40]"
+find-the-lexicographically-largest-string-from-the-box-ii,62,"numFriends=100 outside [1, 44]"
+maximize-subarray-sum-after-removing-all-occurrences-of-one-element,59,"nums has 4 values outside [-1000000, 1000000], e.g. 2000000"
+maximize-subarray-sum-after-removing-all-occurrences-of-one-element,107,"nums has 4 values outside [-1000000, 1000000], e.g. 2000000"
+smallest-substring-with-identical-characters-i,26,"numOps=50 outside [0, 48]"
+smallest-substring-with-identical-characters-i,54,"numOps=30 outside [0, 24]"
+smallest-substring-with-identical-characters-i,65,"numOps=30 outside [0, 24]"
+longest-palindrome-after-substring-concatenation-i,32,"len(s)=45 outside [1, 30]; len(t)=49 outside [1, 30]"
+properties-graph,13,"k=0 outside [1, 2]"
+properties-graph,37,"properties has 7 values outside [1, 100], e.g. 1000"
+properties-graph,66,properties is not rectangular
+find-the-minimum-amount-of-time-to-brew-potions,76,"skill/mana has 1 values outside [1, 5000], e.g. 10000"
+find-the-minimum-amount-of-time-to-brew-potions,90,"skill/mana has 1 values outside [1, 5000], e.g. 10000"
+maximize-score-after-pair-deletions,47,"nums has 6 values outside [-10000, 10000], e.g. 1000000"
+maximize-score-after-pair-deletions,52,"nums has 5 values outside [-10000, 10000], e.g. 100000"
+closest-equal-element-queries,17,"queries has 1 values outside [0, 26], e.g. 27"
+closest-equal-element-queries,22,"nums has 12 values outside [1, 1000000], e.g. 2000000; queries has 2 values outside [0, 14], e.g. 15"
+closest-equal-element-queries,27,"queries has 1 values outside [0, 19], e.g. 20"
+closest-equal-element-queries,29,"queries has 1 values outside [0, 17], e.g. 18"
+closest-equal-element-queries,40,"queries has 2 values outside [0, 14], e.g. 15"
+closest-equal-element-queries,43,"queries has 1 values outside [0, 18], e.g. 19"
+closest-equal-element-queries,46,"queries has 3 values outside [0, 29], e.g. 30"
+closest-equal-element-queries,55,"queries has 2 values outside [0, 19], e.g. 20"
+closest-equal-element-queries,57,"queries has 1 values outside [0, 20], e.g. 25"
+closest-equal-element-queries,59,"queries has 2 values outside [0, 39], e.g. 40"
+closest-equal-element-queries,62,"queries has 1 values outside [0, 17], e.g. 20"
+closest-equal-element-queries,74,"len(queries)=40 outside [1, 36]; queries has 4 values outside [0, 35], e.g. 36"
+closest-equal-element-queries,78,"queries has 1 values outside [0, 11], e.g. 12"
+closest-equal-element-queries,90,"len(queries)=20 outside [1, 10]"
+zero-array-transformation-iv,10,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,17,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,18,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,23,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,25,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,37,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,43,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,45,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,48,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,56,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,60,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,67,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,68,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,80,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,81,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+zero-array-transformation-iv,96,a query breaks 0 <= l <= r < n or 1 <= val <= 10
+choose-k-elements-with-maximum-sum,18,"nums1/nums2 has 1 values outside [1, 1000000], e.g. 0"
+choose-k-elements-with-maximum-sum,26,"nums1/nums2 has 1 values outside [1, 1000000], e.g. 0"
+choose-k-elements-with-maximum-sum,66,"nums1/nums2 has 1 values outside [1, 1000000], e.g. 0"
+choose-k-elements-with-maximum-sum,95,"nums1/nums2 has 1 values outside [1, 1000000], e.g. 0"
+fruits-into-baskets-iii,71,fruits/baskets lengths differ (5 vs 6)
+apply-substitutions,0,len(text)=7 != 4 * len(replacements) - 1
+apply-substitutions,9,len(text)=3 != 4 * len(replacements) - 1
+apply-substitutions,11,len(text)=15 != 4 * len(replacements) - 1
+apply-substitutions,14,len(text)=15 != 4 * len(replacements) - 1
+apply-substitutions,15,len(text)=3 != 4 * len(replacements) - 1
+apply-substitutions,18,len(text)=19 != 4 * len(replacements) - 1
+apply-substitutions,20,len(text)=15 != 4 * len(replacements) - 1
+apply-substitutions,23,value 'bcd%F%efg' is not 1-8 characters; value 'hij%G%klm' is not 1-8 characters; value 'nop%H%qrs' is not 1-8 characters; value 'tuv%I%wxy' is not 1-8 characters; len(text)=19 != 4 * len(replacements) - 1
+apply-substitutions,24,"len(replacements)=11 outside [1, 10]; len(text)=3 != 4 * len(replacements) - 1"
+apply-substitutions,27,value 'def%X%ghi' is not 1-8 characters; value 'jkl%Y%mno' is not 1-8 characters; value 'pqr%Z%stu' is not 1-8 characters
+apply-substitutions,28,len(text)=15 != 4 * len(replacements) - 1
+apply-substitutions,29,len(text)=3 != 4 * len(replacements) - 1
+apply-substitutions,30,len(text)=3 != 4 * len(replacements) - 1
+apply-substitutions,31,len(text)=3 != 4 * len(replacements) - 1
+apply-substitutions,32,"len(replacements)=11 outside [1, 10]; value 'abc%F%def' is not 1-8 characters; value 'ghi%J%klm' is not 1-8 characters; len(text)=7 != 4 * len(replacements) - 1"
+apply-substitutions,33,len(text)=3 != 4 * len(replacements) - 1
+apply-substitutions,34,len(text)=23 != 4 * len(replacements) - 1
+apply-substitutions,35,value '%E%_%F%_%G%' is not 1-8 characters; len(text)=3 != 4 * len(replacements) - 1
+apply-substitutions,37,len(text)=3 != 4 * len(replacements) - 1
+apply-substitutions,38,len(text)=7 != 4 * len(replacements) - 1
+longest-palindromic-subsequence-after-at-most-k-operations,7,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,15,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,18,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,23,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,44,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,64,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,70,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,84,"k=250 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,86,"k=300 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,90,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,102,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,110,"k=0 outside [1, 200]"
+longest-palindromic-subsequence-after-at-most-k-operations,114,s contains [' ']
+longest-palindromic-subsequence-after-at-most-k-operations,144,"k=0 outside [1, 200]"
+sum-of-k-subarrays-with-length-at-least-m,7,"k (at most floor(len(nums) / m))=2 outside [1, 1]"
+sum-of-k-subarrays-with-length-at-least-m,20,"k (at most floor(len(nums) / m))=4 outside [1, 2]"
+sum-of-k-subarrays-with-length-at-least-m,29,"k (at most floor(len(nums) / m))=5 outside [1, 4]"
+sum-of-k-subarrays-with-length-at-least-m,92,"k (at most floor(len(nums) / m))=2 outside [1, 1]"
+maximize-profit-from-task-assignment,52,"tasks has 1 values outside [1, 1000000000], e.g. 10000000000"
+maximum-sum-with-at-most-k-elements,7,"k=12 outside [0, 9]"
+maximum-sum-with-at-most-k-elements,19,"k=8 outside [0, 7]"
+maximum-sum-with-at-most-k-elements,67,"k=10 outside [0, 6]"
+maximum-sum-with-at-most-k-elements,68,"grid/limits lengths differ (3 vs 2); k=4 outside [0, 3]"
+maximum-sum-with-at-most-k-elements,87,"k=11 outside [0, 8]"
+maximum-sum-with-at-most-k-elements,89,"k=9 outside [0, 8]"
+maximum-coin-collection,60,lane1/lane2 lengths differ (5 vs 10)
+maximum-coin-collection,67,"lanes has 16 values outside [-1000000000, 1000000000], e.g. 2000000000"
+maximum-coin-collection,76,"lanes has 8 values outside [-1000000000, 1000000000], e.g. 2000000000"
+find-the-number-of-copy-arrays,23,a bound breaks 1 <= low <= high <= 10^9
+find-the-number-of-copy-arrays,25,a bound breaks 1 <= low <= high <= 10^9
+find-the-number-of-copy-arrays,41,a bound breaks 1 <= low <= high <= 10^9
+find-the-number-of-copy-arrays,67,"original has 3 values outside [1, 1000000000], e.g. 0; a bound breaks 1 <= low <= high <= 10^9"
+find-the-number-of-copy-arrays,87,"original has 1 values outside [1, 1000000000], e.g. -1; a bound breaks 1 <= low <= high <= 10^9"
+find-minimum-cost-to-remove-array-elements,24,"nums has 1 values outside [1, 1000000], e.g. 0"
+eat-pizzas,1,n=10 is not a multiple of 4
+eat-pizzas,3,n=10 is not a multiple of 4
+eat-pizzas,15,n=30 is not a multiple of 4
+eat-pizzas,25,n=30 is not a multiple of 4
+eat-pizzas,30,n=29 is not a multiple of 4
+eat-pizzas,35,n=30 is not a multiple of 4
+eat-pizzas,38,"pizzas has 6 values outside [1, 100000], e.g. 110000"
+eat-pizzas,57,"pizzas has 1 values outside [1, 100000], e.g. 0; n=31 is not a multiple of 4"
+eat-pizzas,71,n=30 is not a multiple of 4
+eat-pizzas,73,n=30 is not a multiple of 4
+eat-pizzas,75,n=30 is not a multiple of 4
+eat-pizzas,78,n=30 is not a multiple of 4
+eat-pizzas,83,n=30 is not a multiple of 4
+eat-pizzas,85,n=30 is not a multiple of 4
+longest-common-prefix-after-at-most-one-removal,70,"len(s)=0 outside [1, 100000]; len(t)=0 outside [1, 100000]"
+assign-elements-to-groups-with-constraints,53,"groups/elements has 1 values outside [1, 100000], e.g. 111111"
+assign-elements-to-groups-with-constraints,121,"groups/elements has 4 values outside [1, 100000], e.g. 200000"
+separate-squares-i,20,total area > 1e+12
+separate-squares-i,34,"square [60, 60, 12.5] is not all integers; square [80, 80, 6.25] is not all integers"
+separate-squares-i,37,total area > 1e+12
+separate-squares-i,42,"square [15, 15, 2.5] is not all integers; square [20, 20, 1.25] is not all integers"
+separate-squares-i,45,"square [75, 75, 12.5] is not all integers"
+separate-squares-i,51,"square [125, 0, 12.5] is not all integers"
+separate-squares-i,57,"x=2000000000 outside [0, 1000000000]; total area > 1e+12"
+separate-squares-i,60,"square [2.5, 2.5, 1] is not all integers; square [7.5, 7.5, 1] is not all integers"
+separate-squares-i,66,"side length=0.5 outside [1, 1000000000]; square [10, 5, 0.5] is not all integers; side length=0.25 outside [1, 1000000000]; square [12, 5.5, 0.25] is not all integers"
+separate-squares-i,75,total area > 1e+12
+separate-squares-i,82,"square [15, 30, 2.5] is not all integers; square [20, 40, 1.25] is not all integers"
+separate-squares-i,96,total area > 1e+12
+maximum-manhattan-distance-after-k-changes,67,"k=50 outside [0, 46]"
+maximum-manhattan-distance-after-k-changes,77,"k=10 outside [0, 9]"
+count-mentions-per-user,20,guarantee broken: user 0 goes OFFLINE at 26 while already offline
+count-mentions-per-user,51,guarantee broken: user 0 goes OFFLINE at 60 while already offline
+count-mentions-per-user,68,guarantee broken: user 0 goes OFFLINE at 26 while already offline
+maximum-frequency-after-subarray-operation,18,"nums has 3 values outside [1, 50], e.g. 100"
+maximum-frequency-after-subarray-operation,21,"nums has 3 values outside [1, 50], e.g. 100"
+maximum-frequency-after-subarray-operation,39,"nums has 5 values outside [1, 50], e.g. 60"
+maximum-frequency-after-subarray-operation,49,"nums has 6 values outside [1, 50], e.g. 0"
+maximum-frequency-after-subarray-operation,53,"k=150 outside [1, 50]"
+maximum-frequency-after-subarray-operation,57,"nums has 5 values outside [1, 50], e.g. 60"
+maximum-frequency-after-subarray-operation,58,"nums has 5 values outside [1, 50], e.g. 60"
+maximum-frequency-after-subarray-operation,62,"nums has 5 values outside [1, 50], e.g. 60"
+maximum-frequency-after-subarray-operation,88,"nums has 5 values outside [1, 50], e.g. 60; k=100 outside [1, 50]"
+maximum-frequency-after-subarray-operation,93,"nums has 10 values outside [1, 50], e.g. 60; k=100 outside [1, 50]"
+maximum-frequency-after-subarray-operation,95,"nums has 5 values outside [1, 50], e.g. 60; k=100 outside [1, 50]"
+maximum-frequency-after-subarray-operation,106,"nums has 5 values outside [1, 50], e.g. 60"
+maximum-frequency-after-subarray-operation,110,"nums has 5 values outside [1, 50], e.g. 60; k=90 outside [1, 50]"
+maximum-frequency-after-subarray-operation,128,"k=100 outside [1, 50]"
+reschedule-meetings-for-maximum-free-time-i,6,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-i,23,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-i,32,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-i,39,"k=7 outside [1, 6]"
+reschedule-meetings-for-maximum-free-time-i,49,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-i,54,startTime/endTime lengths differ (100 vs 101)
+reschedule-meetings-for-maximum-free-time-i,58,startTime/endTime lengths differ (50 vs 51)
+reschedule-meetings-for-maximum-free-time-i,63,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-i,74,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-i,77,a meeting breaks 0 <= startTime[i] < endTime[i] <= eventTime
+reschedule-meetings-for-maximum-free-time-i,78,"k=10 outside [1, 5]"
+reschedule-meetings-for-maximum-free-time-i,83,"k=10 outside [1, 9]"
+reschedule-meetings-for-maximum-free-time-ii,54,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-ii,58,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-ii,71,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+reschedule-meetings-for-maximum-free-time-ii,90,meetings overlap or are not sorted (endTime[i] <= startTime[i + 1])
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,41,"k=50 outside [1, 12]"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,43,"k=50 outside [1, 10]"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,44,"k=70 outside [1, 20]"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,48,"k=30 outside [1, 20]"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,58,"k=40 outside [1, 39]"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,64,"k=25 outside [1, 21]"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,71,"k=70 outside [1, 10]"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,79,"k=50 outside [1, 5]"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,86,"nums has 10 values outside [0, 1000000000], e.g. -1"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,92,"nums has 10 values outside [0, 1000000000], e.g. -1"
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,106,"k=70 outside [1, 20]"

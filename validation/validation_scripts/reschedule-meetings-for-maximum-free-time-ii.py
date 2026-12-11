@@ -1,0 +1,136 @@
+"""
+Validation for LeetCode problem: reschedule-meetings-for-maximum-free-time-ii (question 3440, Medium)
+
+Usage:
+    python3 reschedule-meetings-for-maximum-free-time-ii.py OUTPUT_TEXT_FILE [--runs N] [--timeout SECONDS]
+"""
+
+import os
+import sys
+
+# harness.py lives in validation/, one folder up from this script
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from harness import run_validation
+
+ENTRY_POINT = 'Solution().maxFreeTime'
+
+# imports and helpers the solution runs with (from the CSV "prompt" column, plus HEADER_FIXES)
+HEADER = "import heapq\nimport itertools\nfrom sortedcontainers import SortedList\nimport random\nimport functools\nimport collections\nimport string\nimport math\nimport datetime\n\nfrom typing import *\nfrom functools import *\nfrom collections import *\nfrom itertools import *\nfrom heapq import *\nfrom bisect import *\nfrom string import *\nfrom operator import *\nfrom math import *\n\ninf = float('inf')\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef list_node(values: list):\n    if not values:\n        return None\n    head = ListNode(values[0])\n    p = head\n    for val in values[1:]:\n        node = ListNode(val)\n        p.next = node\n        p = node\n    return head\n\ndef is_same_list(p1, p2):\n    if p1 is None and p2 is None:\n        return True\n    if not p1 or not p2:\n        return False\n    return p1.val == p2.val and is_same_list(p1.next, p2.next)\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef tree_node(values: list):\n    if not values:\n        return None\n    root = TreeNode(values[0])\n    i = 1\n    queue = deque()\n    queue.append(root)\n    while queue:\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef is_same_tree(p, q):\n    if not p and not q:\n        return True\n    elif not p or not q:\n        return False\n    elif p.val != q.val:\n        return False\n    else:\n        return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)\n\n# restore built-in pow (3-argument modular pow), replaced above by math.pow\nfrom builtins import pow\n"
+
+# 110 of the CSV's 114 test cases, one assert each, keyed by their index in the CSV "test" column.
+# Left out because their input breaks the stated constraints (see validation/dropped_tests.csv): [54, 58, 71, 90]
+TESTS = {
+    0: 'assert candidate(eventTime=50, startTime=[0, 5, 10, 15, 20], endTime=[3, 8, 13, 18, 23]) == 29',
+    1: 'assert candidate(eventTime=50, startTime=[5, 15, 25, 35], endTime=[10, 20, 30, 40]) == 20',
+    2: 'assert candidate(eventTime=20, startTime=[0, 5, 10, 15], endTime=[3, 8, 13, 18]) == 4',
+    3: 'assert candidate(eventTime=100, startTime=[10, 30, 50], endTime=[20, 40, 60]) == 60',
+    4: 'assert candidate(eventTime=20, startTime=[1, 5, 10, 15], endTime=[3, 8, 13, 18]) == 5',
+    5: 'assert candidate(eventTime=1000, startTime=[500, 600, 700, 800], endTime=[550, 650, 750, 850]) == 600',
+    6: 'assert candidate(eventTime=100, startTime=[5, 25, 45, 65, 85], endTime=[15, 35, 55, 75, 95]) == 30',
+    7: 'assert candidate(eventTime=20, startTime=[0, 5, 10], endTime=[3, 8, 15]) == 7',
+    8: 'assert candidate(eventTime=1000, startTime=[100, 300, 500, 700], endTime=[200, 400, 600, 800]) == 400',
+    9: 'assert candidate(eventTime=100, startTime=[10, 30, 50, 70, 90], endTime=[20, 40, 60, 80, 100]) == 30',
+    10: 'assert candidate(eventTime=15, startTime=[1, 4, 8, 12], endTime=[3, 7, 11, 15]) == 2',
+    11: 'assert candidate(eventTime=20, startTime=[0, 5, 10, 15], endTime=[2, 7, 12, 17]) == 8',
+    12: 'assert candidate(eventTime=20, startTime=[2, 5, 10], endTime=[4, 8, 15]) == 7',
+    13: 'assert candidate(eventTime=12, startTime=[1, 4, 7], endTime=[3, 6, 9]) == 4',
+    14: 'assert candidate(eventTime=1000, startTime=[100, 300, 500, 700, 900], endTime=[200, 400, 600, 800, 1000]) == 300',
+    15: 'assert candidate(eventTime=30, startTime=[0, 10, 20], endTime=[5, 15, 25]) == 15',
+    16: 'assert candidate(eventTime=20, startTime=[2, 5, 11, 15], endTime=[3, 7, 14, 20]) == 8',
+    17: 'assert candidate(eventTime=50, startTime=[5, 15, 25, 35, 45], endTime=[10, 20, 30, 40, 50]) == 15',
+    18: 'assert candidate(eventTime=25, startTime=[3, 9, 15, 21], endTime=[6, 12, 18, 24]) == 9',
+    19: 'assert candidate(eventTime=20, startTime=[1, 6, 12, 15], endTime=[4, 8, 14, 20]) == 7',
+    20: 'assert candidate(eventTime=15, startTime=[1, 6, 11], endTime=[4, 9, 14]) == 4',
+    21: 'assert candidate(eventTime=10, startTime=[0, 3, 7, 9], endTime=[1, 4, 8, 10]) == 6',
+    22: 'assert candidate(eventTime=50, startTime=[0, 15, 30], endTime=[10, 25, 40]) == 20',
+    23: 'assert candidate(eventTime=20, startTime=[0, 5, 10, 15], endTime=[2, 8, 13, 20]) == 7',
+    24: 'assert candidate(eventTime=100, startTime=[10, 20, 30, 40, 50], endTime=[20, 30, 40, 50, 60]) == 50',
+    25: 'assert candidate(eventTime=100, startTime=[0, 20, 40, 60, 80], endTime=[10, 30, 50, 70, 90]) == 30',
+    26: 'assert candidate(eventTime=10, startTime=[0, 3, 6, 9], endTime=[2, 5, 8, 10]) == 2',
+    27: 'assert candidate(eventTime=50, startTime=[10, 20, 30, 40], endTime=[15, 25, 35, 45]) == 20',
+    28: 'assert candidate(eventTime=30, startTime=[5, 15, 25], endTime=[10, 20, 27]) == 15',
+    29: 'assert candidate(eventTime=8, startTime=[0, 2, 5], endTime=[1, 4, 7]) == 2',
+    30: 'assert candidate(eventTime=30, startTime=[0, 10, 20], endTime=[5, 15, 30]) == 10',
+    31: 'assert candidate(eventTime=5, startTime=[0, 1, 2, 3, 4], endTime=[1, 2, 3, 4, 5]) == 0',
+    32: 'assert candidate(eventTime=12, startTime=[0, 3, 6, 9], endTime=[2, 5, 8, 12]) == 2',
+    33: 'assert candidate(eventTime=100, startTime=[10, 20, 30, 40, 50], endTime=[15, 25, 35, 45, 55]) == 55',
+    34: 'assert candidate(eventTime=100, startTime=[0, 20, 40, 60, 80], endTime=[10, 30, 50, 70, 90]) == 30',
+    35: 'assert candidate(eventTime=1000000, startTime=[0, 100000, 200000, 300000, 400000], endTime=[50000, 150000, 250000, 350000, 450000]) == 650000',
+    36: 'assert candidate(eventTime=8, startTime=[1, 3, 5], endTime=[2, 4, 6]) == 4',
+    37: 'assert candidate(eventTime=15, startTime=[0, 2, 5, 9, 12], endTime=[1, 4, 6, 10, 15]) == 6',
+    38: 'assert candidate(eventTime=10, startTime=[0, 2, 4, 6], endTime=[1, 3, 5, 7]) == 5',
+    39: 'assert candidate(eventTime=20, startTime=[1, 5, 10, 15], endTime=[3, 7, 12, 18]) == 8',
+    40: 'assert candidate(eventTime=10, startTime=[0, 2, 4, 6, 8], endTime=[1, 3, 5, 7, 10]) == 3',
+    41: 'assert candidate(eventTime=25, startTime=[0, 5, 15, 20], endTime=[3, 10, 20, 25]) == 7',
+    42: 'assert candidate(eventTime=25, startTime=[1, 6, 11, 16, 21], endTime=[3, 8, 13, 18, 23]) == 8',
+    43: 'assert candidate(eventTime=25, startTime=[0, 15, 20], endTime=[5, 20, 25]) == 10',
+    44: 'assert candidate(eventTime=25, startTime=[1, 6, 11, 16], endTime=[4, 9, 14, 19]) == 8',
+    45: 'assert candidate(eventTime=20, startTime=[0, 5, 10, 15], endTime=[4, 9, 14, 19]) == 2',
+    46: 'assert candidate(eventTime=15, startTime=[2, 6, 10], endTime=[4, 8, 12]) == 7',
+    47: 'assert candidate(eventTime=10, startTime=[0, 7, 9], endTime=[1, 8, 10]) == 7',
+    48: 'assert candidate(eventTime=1000000000, startTime=[0, 100000000], endTime=[100000000, 200000000]) == 800000000',
+    49: 'assert candidate(eventTime=15, startTime=[0, 4, 8, 12], endTime=[2, 6, 10, 14]) == 6',
+    50: 'assert candidate(eventTime=25, startTime=[2, 6, 10, 14, 18], endTime=[4, 8, 12, 16, 20]) == 9',
+    51: 'assert candidate(eventTime=15, startTime=[3, 8, 11], endTime=[5, 10, 13]) == 8',
+    52: 'assert candidate(eventTime=50, startTime=[3, 15, 30, 45], endTime=[10, 25, 40, 50]) == 10',
+    53: 'assert candidate(eventTime=20, startTime=[1, 5, 10, 15], endTime=[3, 7, 13, 19]) == 7',
+    55: 'assert candidate(eventTime=20, startTime=[2, 5, 9, 15], endTime=[3, 6, 10, 20]) == 9',
+    56: 'assert candidate(eventTime=15, startTime=[1, 6, 9, 12], endTime=[2, 8, 11, 15]) == 6',
+    57: 'assert candidate(eventTime=100, startTime=[0, 20, 40, 60, 80], endTime=[10, 30, 50, 70, 100]) == 30',
+    59: 'assert candidate(eventTime=20, startTime=[1, 6, 11, 16], endTime=[5, 10, 15, 20]) == 2',
+    60: 'assert candidate(eventTime=100, startTime=[5, 15, 30, 45, 60], endTime=[10, 20, 40, 55, 70]) == 45',
+    61: 'assert candidate(eventTime=100, startTime=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90], endTime=[5, 15, 25, 35, 45, 55, 65, 75, 85, 95]) == 15',
+    62: 'assert candidate(eventTime=15, startTime=[2, 6, 9, 11], endTime=[4, 7, 10, 13]) == 6',
+    63: 'assert candidate(eventTime=7, startTime=[0, 2, 4], endTime=[1, 3, 5]) == 4',
+    64: 'assert candidate(eventTime=7, startTime=[0, 2, 4], endTime=[1, 3, 5]) == 4',
+    65: 'assert candidate(eventTime=9, startTime=[1, 4, 7], endTime=[2, 5, 8]) == 5',
+    66: 'assert candidate(eventTime=18, startTime=[0, 3, 6, 9, 12], endTime=[2, 5, 8, 11, 15]) == 4',
+    67: 'assert candidate(eventTime=20, startTime=[1, 6, 11, 16], endTime=[3, 8, 13, 18]) == 8',
+    68: 'assert candidate(eventTime=25, startTime=[0, 10, 20], endTime=[5, 15, 25]) == 10',
+    69: 'assert candidate(eventTime=15, startTime=[0, 5, 10], endTime=[2, 8, 12]) == 8',
+    70: 'assert candidate(eventTime=12, startTime=[0, 3, 6, 9], endTime=[2, 5, 8, 11]) == 2',
+    72: 'assert candidate(eventTime=15, startTime=[2, 5, 8, 11], endTime=[4, 7, 10, 13]) == 5',
+    73: 'assert candidate(eventTime=20, startTime=[1, 5, 10, 15], endTime=[2, 6, 11, 20]) == 9',
+    74: 'assert candidate(eventTime=100, startTime=[10, 30, 50, 70], endTime=[20, 40, 60, 80]) == 40',
+    75: 'assert candidate(eventTime=20, startTime=[1, 6, 10, 15], endTime=[3, 9, 14, 17]) == 7',
+    76: 'assert candidate(eventTime=10, startTime=[0, 7, 9], endTime=[1, 8, 10]) == 7',
+    77: 'assert candidate(eventTime=30, startTime=[3, 9, 15, 21, 27], endTime=[6, 12, 18, 24, 30]) == 9',
+    78: 'assert candidate(eventTime=15, startTime=[2, 5, 9, 12], endTime=[4, 7, 11, 14]) == 5',
+    79: 'assert candidate(eventTime=20, startTime=[0, 10, 15], endTime=[5, 15, 20]) == 5',
+    80: 'assert candidate(eventTime=1000000, startTime=[100000, 300000, 500000, 700000], endTime=[200000, 400000, 600000, 800000]) == 400000',
+    81: 'assert candidate(eventTime=8, startTime=[1, 4, 6], endTime=[2, 5, 8]) == 4',
+    82: 'assert candidate(eventTime=100, startTime=[0, 20, 50, 80], endTime=[10, 30, 60, 90]) == 50',
+    83: 'assert candidate(eventTime=10000, startTime=[0, 1000, 2000, 3000, 4000, 5000], endTime=[500, 1500, 2500, 3500, 4500, 5500]) == 5500',
+    84: 'assert candidate(eventTime=25, startTime=[3, 8, 13, 18], endTime=[5, 10, 15, 20]) == 10',
+    85: 'assert candidate(eventTime=100, startTime=[5, 15, 25, 35, 45, 55, 65, 75, 85, 95], endTime=[10, 20, 30, 40, 50, 60, 70, 80, 90, 100]) == 15',
+    86: 'assert candidate(eventTime=12, startTime=[0, 3, 8, 10], endTime=[2, 6, 10, 12]) == 3',
+    87: 'assert candidate(eventTime=5, startTime=[1, 3], endTime=[2, 5]) == 2',
+    88: 'assert candidate(eventTime=1000, startTime=[0, 100, 200, 300, 400, 500, 600, 700, 800, 900], endTime=[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]) == 0',
+    89: 'assert candidate(eventTime=20, startTime=[0, 5, 10, 15], endTime=[2, 6, 12, 16]) == 9',
+    91: 'assert candidate(eventTime=50, startTime=[5, 15, 25, 35], endTime=[10, 20, 30, 45]) == 15',
+    92: 'assert candidate(eventTime=10, startTime=[0, 3, 7, 9], endTime=[1, 4, 8, 10]) == 6',
+    93: 'assert candidate(eventTime=100, startTime=[0, 50, 75], endTime=[25, 75, 100]) == 25',
+    94: 'assert candidate(eventTime=15, startTime=[1, 6, 11], endTime=[3, 8, 13]) == 8',
+    95: 'assert candidate(eventTime=100, startTime=[0, 10, 20, 30, 40], endTime=[5, 15, 25, 35, 45]) == 65',
+    96: 'assert candidate(eventTime=15, startTime=[2, 6, 10], endTime=[5, 9, 13]) == 3',
+    97: 'assert candidate(eventTime=15, startTime=[0, 6, 10], endTime=[3, 9, 12]) == 7',
+    98: 'assert candidate(eventTime=1000, startTime=[100, 300, 500, 700], endTime=[200, 400, 600, 800]) == 400',
+    99: 'assert candidate(eventTime=25, startTime=[1, 6, 11, 16], endTime=[3, 8, 13, 18]) == 12',
+    100: 'assert candidate(eventTime=1000000, startTime=[100000, 200000, 300000, 400000], endTime=[150000, 250000, 350000, 450000]) == 650000',
+    101: 'assert candidate(eventTime=15, startTime=[0, 5, 10], endTime=[3, 9, 13]) == 3',
+    102: 'assert candidate(eventTime=5, startTime=[1, 3], endTime=[2, 5]) == 2',
+    103: 'assert candidate(eventTime=25, startTime=[2, 7, 13], endTime=[5, 11, 18]) == 9',
+    104: 'assert candidate(eventTime=50, startTime=[0, 10, 20, 30, 40], endTime=[5, 15, 25, 35, 45]) == 15',
+    105: 'assert candidate(eventTime=100, startTime=[5, 20, 40, 60, 80], endTime=[10, 30, 50, 70, 90]) == 30',
+    106: 'assert candidate(eventTime=30, startTime=[0, 6, 12, 18, 24], endTime=[4, 10, 16, 22, 30]) == 4',
+    107: 'assert candidate(eventTime=20, startTime=[1, 5, 9, 13, 17], endTime=[3, 7, 11, 15, 19]) == 6',
+    108: 'assert candidate(eventTime=20, startTime=[2, 5, 10, 15], endTime=[4, 8, 12, 18]) == 7',
+    109: 'assert candidate(eventTime=100, startTime=[0, 25, 50, 75], endTime=[20, 45, 70, 95]) == 10',
+    110: 'assert candidate(eventTime=20, startTime=[0, 10, 15, 18], endTime=[5, 12, 17, 20]) == 8',
+    111: 'assert candidate(eventTime=25, startTime=[0, 5, 10, 15, 20], endTime=[3, 8, 13, 18, 23]) == 4',
+    112: 'assert candidate(eventTime=5, startTime=[0, 1, 2, 3, 4], endTime=[1, 2, 3, 4, 5]) == 0',
+    113: 'assert candidate(eventTime=10, startTime=[1, 2, 3, 4], endTime=[2, 3, 4, 5]) == 6',
+}
+
+if __name__ == "__main__":
+    run_validation(HEADER, ENTRY_POINT, TESTS)

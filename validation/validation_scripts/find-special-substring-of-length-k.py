@@ -1,0 +1,137 @@
+"""
+Validation for LeetCode problem: find-special-substring-of-length-k (question 3456, Easy)
+
+Usage:
+    python3 find-special-substring-of-length-k.py OUTPUT_TEXT_FILE [--runs N] [--timeout SECONDS]
+"""
+
+import os
+import sys
+
+# harness.py lives in validation/, one folder up from this script
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from harness import run_validation
+
+ENTRY_POINT = 'Solution().hasSpecialSubstring'
+
+# imports and helpers the solution runs with (from the CSV "prompt" column, plus HEADER_FIXES)
+HEADER = "import random\nimport functools\nimport collections\nimport string\nimport math\nimport datetime\n\nfrom typing import *\nfrom functools import *\nfrom collections import *\nfrom itertools import *\nfrom heapq import *\nfrom bisect import *\nfrom string import *\nfrom operator import *\nfrom math import *\n\ninf = float('inf')\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef list_node(values: list):\n    if not values:\n        return None\n    head = ListNode(values[0])\n    p = head\n    for val in values[1:]:\n        node = ListNode(val)\n        p.next = node\n        p = node\n    return head\n\ndef is_same_list(p1, p2):\n    if p1 is None and p2 is None:\n        return True\n    if not p1 or not p2:\n        return False\n    return p1.val == p2.val and is_same_list(p1.next, p2.next)\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef tree_node(values: list):\n    if not values:\n        return None\n    root = TreeNode(values[0])\n    i = 1\n    queue = deque()\n    queue.append(root)\n    while queue:\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef is_same_tree(p, q):\n    if not p and not q:\n        return True\n    elif not p or not q:\n        return False\n    elif p.val != q.val:\n        return False\n    else:\n        return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)\n\n# restore built-in pow (3-argument modular pow), replaced above by math.pow\nfrom builtins import pow\n"
+
+# 111 of the CSV's 111 test cases, one assert each, keyed by their index in the CSV "test" column.
+# Left out because their input breaks the stated constraints (see validation/dropped_tests.csv): none
+TESTS = {
+    0: "assert candidate(s='abc', k=2) == False",
+    1: "assert candidate(s='aabbccddeeff', k=2) == True",
+    2: "assert candidate(s='abcde', k=1) == True",
+    3: "assert candidate(s='zzzz', k=4) == True",
+    4: "assert candidate(s='xyzxyz', k=1) == True",
+    5: "assert candidate(s='abcdabcd', k=2) == False",
+    6: "assert candidate(s='aaaaa', k=3) == False",
+    7: "assert candidate(s='zzzzz', k=5) == True",
+    8: "assert candidate(s='aabbcc', k=2) == True",
+    9: "assert candidate(s='aaabaaa', k=3) == True",
+    10: "assert candidate(s='xyzxxxxxzyx', k=6) == False",
+    11: "assert candidate(s='aaabbbcccddd', k=4) == False",
+    12: "assert candidate(s='xyzxxxxxyzzzzzzzzz', k=4) == False",
+    13: "assert candidate(s='mmmmnmmmmm', k=5) == True",
+    14: "assert candidate(s='mnopqrrrrrstuvwxyz', k=5) == True",
+    15: "assert candidate(s='pppppqqqqqqppppp', k=5) == True",
+    16: "assert candidate(s='llllllllllllllllllll', k=10) == False",
+    17: "assert candidate(s='aabbbcccccddddd', k=5) == True",
+    18: "assert candidate(s='aabbccddeeffgghhhiii', k=3) == True",
+    19: "assert candidate(s='abababababababa', k=3) == False",
+    20: "assert candidate(s='aaaabbbbaaaa', k=3) == False",
+    21: "assert candidate(s='xyzxyzxyzxyzxyz', k=3) == False",
+    22: "assert candidate(s='abcdefghijjjjklmnop', k=5) == False",
+    23: "assert candidate(s='abcdefghijjjjjjklmnopqr', k=6) == True",
+    24: "assert candidate(s='aabbaaabbbaaa', k=3) == True",
+    25: "assert candidate(s='aabbccddeeffgghhiijjkk', k=2) == True",
+    26: "assert candidate(s='xyzzzzzyx', k=4) == False",
+    27: "assert candidate(s='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', k=40) == False",
+    28: "assert candidate(s='mnopqrssssstuvw', k=5) == True",
+    29: "assert candidate(s='ppppqqqqrrrr', k=4) == True",
+    30: "assert candidate(s='aaaaabbbbbbcccccc', k=5) == True",
+    31: "assert candidate(s='abccccba', k=4) == True",
+    32: "assert candidate(s='abcdeeeefgh', k=4) == True",
+    33: "assert candidate(s='abcdefffgghijklmnoooppqrstuvwwxyz', k=3) == True",
+    34: "assert candidate(s='abcdeffghiiijjjjjklmnop', k=5) == True",
+    35: "assert candidate(s='qweeeeeeret', k=5) == False",
+    36: "assert candidate(s='abcdefffffghijkl', k=5) == True",
+    37: "assert candidate(s='abccbaabccba', k=2) == True",
+    38: "assert candidate(s='mnopqrstuvwxyzjjjjjjjjjjjjjjjjmnopqrstuvwxyz', k=15) == False",
+    39: "assert candidate(s='xyzzyzx', k=2) == True",
+    40: "assert candidate(s='zzzaaaazzz', k=3) == True",
+    41: "assert candidate(s='ababababab', k=2) == False",
+    42: "assert candidate(s='abcdefghijaaaaaaaaaaaabcdefghij', k=12) == True",
+    43: "assert candidate(s='abcccba', k=3) == True",
+    44: "assert candidate(s='tttttttttt', k=10) == True",
+    45: "assert candidate(s='ccccabcccc', k=4) == True",
+    46: "assert candidate(s='qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq', k=10) == False",
+    47: "assert candidate(s='abcdefghijklmnopqrstuvwxyzzzzzzzzzzzzyxwvutsrqponmlkjihgfedcba', k=11) == False",
+    48: "assert candidate(s='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', k=50) == False",
+    49: "assert candidate(s='aabbbaaacc', k=3) == True",
+    50: "assert candidate(s='abcdefghijaaaaaaaaaabcdefghij', k=10) == True",
+    51: "assert candidate(s='mnopqrstuuuuuuvwxyzz', k=5) == False",
+    52: "assert candidate(s='xxxyyyzzz', k=3) == True",
+    53: "assert candidate(s='mnonononononono', k=7) == False",
+    54: "assert candidate(s='abccccd', k=4) == True",
+    55: "assert candidate(s='abcdefghijjjjjjjjjklmnopqrstuvwxyz', k=8) == False",
+    56: "assert candidate(s='aaaaabaaaabaaa', k=5) == True",
+    57: "assert candidate(s='xxyyyyyyz', k=5) == False",
+    58: "assert candidate(s='zzzzzzzzzzz', k=10) == False",
+    59: "assert candidate(s='mnopqrrrpqmn', k=3) == True",
+    60: "assert candidate(s='aabaaaabaa', k=4) == True",
+    61: "assert candidate(s='aabbbaa', k=3) == True",
+    62: "assert candidate(s='aaabbbcccddd', k=3) == True",
+    63: "assert candidate(s='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', k=30) == False",
+    64: "assert candidate(s='dddddeeeee', k=5) == True",
+    65: "assert candidate(s='xyzzzyxyzzzy', k=4) == False",
+    66: "assert candidate(s='abcdefghi', k=1) == True",
+    67: "assert candidate(s='mnopqrrrrrrstuv', k=6) == True",
+    68: "assert candidate(s='aaaaabbbbbcccccdddddeeeee', k=5) == True",
+    69: "assert candidate(s='aaaaaaaaaabbbbbbbbbb', k=10) == True",
+    70: "assert candidate(s='abababababababababab', k=1) == True",
+    71: "assert candidate(s='zzzzzzzzzzzzzzzzzzzz', k=1) == False",
+    72: "assert candidate(s='aaaaaabbbaaaaa', k=3) == True",
+    73: "assert candidate(s='xyxyxyxyxyxyxyxyxyxyxy', k=3) == False",
+    74: "assert candidate(s='abcdefghijkllllllmnop', k=6) == True",
+    75: "assert candidate(s='abcdeeeeefghijjjjkl', k=4) == True",
+    76: "assert candidate(s='xyzzzzzzxy', k=6) == True",
+    77: "assert candidate(s='aaaaaabaaaaaabaaa', k=6) == True",
+    78: "assert candidate(s='mnopqrstuvwxyzmnopqrstuvwxyzmnopqrstuvwxyz', k=26) == False",
+    79: "assert candidate(s='zzzzzzzzzzzzzzzzzzzz', k=10) == False",
+    80: "assert candidate(s='abcabcabc', k=1) == True",
+    81: "assert candidate(s='abcdefg', k=1) == True",
+    82: "assert candidate(s='abcabcabcabcabc', k=1) == True",
+    83: "assert candidate(s='mmmmmnnnnn', k=5) == True",
+    84: "assert candidate(s='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzzzzzzzzzzzzzzzz', k=15) == False",
+    85: "assert candidate(s='abcabcabcabcabcabc', k=2) == False",
+    86: "assert candidate(s='abcdabcdabcdabcdabcd', k=4) == False",
+    87: "assert candidate(s='aaaaaaaaaabbbbbbbbbc', k=9) == True",
+    88: "assert candidate(s='jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj', k=30) == False",
+    89: "assert candidate(s='mnopqrstu', k=4) == False",
+    90: "assert candidate(s='xyzxyzzzzzzxyz', k=5) == False",
+    91: "assert candidate(s='qqqqqqqqqqqqqqqqqqqq', k=10) == False",
+    92: "assert candidate(s='abacadaeaf', k=2) == False",
+    93: "assert candidate(s='njjjjjjjjjjnj', k=10) == True",
+    94: "assert candidate(s='kjjjjjjjjjjjjjjjkl', k=13) == False",
+    95: "assert candidate(s='mmmmnnnnnnmmmm', k=6) == True",
+    96: "assert candidate(s='aabbccddeeeeffffgggghhhh', k=4) == True",
+    97: "assert candidate(s='abcdefghijjjjjjklmnop', k=7) == False",
+    98: "assert candidate(s='abccccccab', k=6) == True",
+    99: "assert candidate(s='aaaabbbbccccddddeeeeffff', k=3) == False",
+    100: "assert candidate(s='aabbbaaabbbaaabbbaaa', k=4) == False",
+    101: "assert candidate(s='xyzzyxzyxzyxzyxzyx', k=2) == True",
+    102: "assert candidate(s='pppppqqqqqppppp', k=5) == True",
+    103: "assert candidate(s='abcdefghijkllllllmnopqrstuv', k=6) == True",
+    104: "assert candidate(s='abcddeeeffggggghij', k=4) == False",
+    105: "assert candidate(s='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', k=10) == False",
+    106: "assert candidate(s='zzzzzaaaaazzzzz', k=4) == False",
+    107: "assert candidate(s='aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', k=2) == True",
+    108: "assert candidate(s='aabbbcccddd', k=3) == True",
+    109: "assert candidate(s='ababababababababababababababababab', k=3) == False",
+    110: "assert candidate(s='zzzzzazzzzz', k=5) == True",
+}
+
+if __name__ == "__main__":
+    run_validation(HEADER, ENTRY_POINT, TESTS)
